@@ -152,7 +152,9 @@ semantic validation of reasons and provider quota enforcement are not implemente
 hooks instead (presentations deck template), which mark pictures outside
 floats too, except overlays. A drawing left in
   the page content is flagged `drawing-unmeasured` and counts as text, as do
-  tables, rules and shaded cells. A page shared by two sections is split at
+  tables, rules and shaded cells. A figure at least 25 % covered by
+  running-text lines (20 glyphs or more) is flagged `figure-text-heavy` and
+  counts as text: a grid of sentence boxes is prose, whatever draws it. A page shared by two sections is split at
   the second section's heading.
 - **Required and forbidden text.** Use `--required-text` when the project
   requires text on every figure page (for example a status label such as

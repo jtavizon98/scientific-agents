@@ -586,6 +586,35 @@ class DensityTest(unittest.TestCase):
         self.assertEqual(shares[1], 0.0)
         self.assertEqual(page["density"]["pages"][1]["drawings"], [])
 
+    def test_text_heavy_figure_is_flagged_and_counts_as_text(self):
+        # Review input: a TikZ grid of sentence boxes passed a 60 % section share as a figure; a drawing made of
+        # sentences is prose.
+        sentence = "This decision keeps the sample and records the reason in the table below"
+        boxes = "".join(f"\\node[draw, text width=6.5cm, align=left] at (0,{-1.4 * i}) {{{sentence}.}};" for i in range(5))
+        labels = ("\\node[draw, minimum width=2.4cm, minimum height=1cm] (a) at (0,0) {A};"
+                  "\\node[draw, minimum width=2.4cm, minimum height=1cm] (b) at (5,0) {B}; \\draw[->] (a) -- (b);"
+                  "\\draw[->, rounded corners] (a) |- (2.5,-2) -| (b);")
+        figure(self.folder / "prose.pdf", lambda f: f.text(0.02, 0.5, "\n".join([sentence] * 8), fontsize=9,
+                                                             va="center"), size=(5, 3))
+        text = "Filler text for a page. " * 40
+        body = ("\\section{Prose figure}\\begin{figure}[h!]\\centering\\begin{tikzpicture}" + boxes
+                + "\\end{tikzpicture}\\caption{Decisions.}\\end{figure}" + text
+                + "\\newpage\\section{Diagram}\\begin{figure}[h!]\\centering\\begin{tikzpicture}" + labels
+                + "\\end{tikzpicture}\\caption{Flow.}\\end{figure}" + text
+                + "\\newpage\\section{Included}\\begin{figure}[h!]\\centering\\includegraphics[width=12cm]{prose.pdf}"
+                "\\caption{Notes.}\\end{figure}" + text)
+        for _ in range(2):
+            pdf, _ = latex(self.folder, "\\pagestyle{empty}" + body,
+                           "\\usepackage{hyperref}\\usepackage{tikz}\\usepackage{tcolorbox}" + DRAWN_HOOKS)
+        _, report = lint(pdf, "--max-blank-band", "1", "--no-figure-check", density=True)
+        heavy = [(f["severity"], f["page"], f["message"].split(":")[0]) for f in report["findings"]
+                 if f["check"] == "figure-text-heavy"]
+        self.assertEqual(heavy, [("flag", 1, "Figure 1"), ("flag", 3, "Figure 3")])
+        shares = [s["figure_share"] for s in report["density"]["sections"]]
+        self.assertEqual(shares[0], 0.0)
+        self.assertGreater(shares[1], 0.1)  # short node labels are not running text
+        self.assertEqual(shares[2], 0.0)
+
     def test_marking_takes_figure_floats_only_and_cuts_to_the_clip(self):
         # Council round 2: an overlay stamp outside a float scored 100 %; a shading counted its form's unclipped box;
         # a diagram written as \\tikz scored zero.

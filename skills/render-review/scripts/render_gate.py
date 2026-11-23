@@ -131,7 +131,10 @@ diagram count, rejects links under pdfTeX. A vector drawing left in the page con
 slanted paths, at least 2 x 0.8 cm, `drawn_figures`) is listed in
 `density.pages[].drawings` and flagged `drawing-unmeasured`; it is not counted,
 because path grouping also takes framed text boxes for drawings and misses
-square-node diagrams and plots. `density.sections[]` gives `title`, `pages`,
+square-node diagrams and plots. A placed or marked figure whose box is at least `FIGURE_TEXT_HEAVY` (25 %)
+covered by running-text lines (lines of at least `TEXT_LINE_MIN_GLYPHS`, 20, visible glyphs; tick, axis and node
+labels are shorter) is flagged `figure-text-heavy`, named by its caption label, and counts as text in the section
+shares: a drawing made of sentences is prose. `density.sections[]` gives `title`, `pages`,
 `figure_share` and `exempt`. `--min-section-figure-share F` (a fraction in
 [0, 1]) makes each section below `F` a `section-text-heavy` finding, a flag
 unless `--section-share-severity fail`; without it the shares are only
@@ -331,6 +334,8 @@ PANEL_MIN_CM = 4.0       # narrower included figures are flagged (panel-narrow)
 FIGURE_MIN_SIDE_CM = 1.0  # placed forms and images with a shorter side are inline, not figures
 PAGE_USED_MIN = 0.5      # pages using less of the content frame are flagged (page-underused)
 DENSITY_CELL = 2.0       # pt; raster cell for union areas
+TEXT_LINE_MIN_GLYPHS = 20  # a text line of at least this many glyphs is running text (labels and ticks are shorter)
+FIGURE_TEXT_HEAVY = 0.25   # a figure whose box is at least this much covered by running-text lines counts as text
 FRAME_INSET_PT = 12 / 25.4 * 72  # fallback density frame: the page inset by 12 mm
 BLANK_BAND_MAX = 0.25    # of the page height; a taller blank band in the frame fails (page-blank-band)
 DRAWN_MIN_SHAPES = 3     # curved or slanted paths a drawn figure needs
@@ -1112,6 +1117,42 @@ def drawn_figures(page):
     return grown
 
 
+def running_text_share(bbox, page):
+    """Share of `bbox` covered by running-text lines (at least TEXT_LINE_MIN_GLYPHS visible glyphs) whose glyph centres
+    lie inside it; tick labels, axis labels and cell labels are shorter and do not count."""
+    x0, y0, x1, y1 = bbox
+    lines = defaultdict(list)
+    for glyph in page["glyphs"]:
+        cx, cy = (glyph.vbox[0] + glyph.vbox[2]) / 2, (glyph.vbox[1] + glyph.vbox[3]) / 2
+        if glyph.visible and glyph.text.strip() and x0 <= cx <= x1 and y0 <= cy <= y1:
+            lines[glyph.line].append(glyph.vbox)
+    running = [union(boxes) for boxes in lines.values() if len(boxes) >= TEXT_LINE_MIN_GLYPHS]
+    area = (x1 - x0) * (y1 - y0)
+    return covered_area(running, (x0, y0, x1, y1)) / area if running and area > 0 else 0.0
+
+
+CAPTION_LABEL = re.compile(r"^\s*((?:Figure|Fig\.)\s*[A-Z]?[\d.]*\d[a-z]?)\s*:")
+
+
+def figure_label(placed, page, reach=36.0):
+    """The caption label ("Figure 5.2") of the caption line starting within `reach` pt above or below a placed figure,
+    else its file name (a form) or its position (a drawing)."""
+    x0, y0, x1, y1 = placed["bbox"]
+    lines = defaultdict(list)
+    for glyph in page["glyphs"]:
+        lines[glyph.line].append(glyph)
+    best = None
+    for glyphs in lines.values():
+        match = CAPTION_LABEL.match("".join(g.text for g in glyphs))
+        box = union(g.vbox for g in glyphs)
+        gap = max(box[1] - y1, y0 - box[3])
+        if match and gap <= reach and box[0] < x1 and box[2] > x0 and (best is None or gap < best[0]):
+            best = (gap, " ".join(match.group(1).split()))
+    if best:
+        return best[1]
+    return placed["name"] if placed["kind"] == "form" else f"drawn figure at ({x0:.0f}, {y0:.0f}) pt"
+
+
 def is_figure(bbox):
     """A placed form or image counts as a figure when both sides reach FIGURE_MIN_SIDE_CM; smaller ones are inline
     symbols, markers and strips that sit in the text."""
@@ -1134,8 +1175,11 @@ def check_density(pages):
 
         page["drawings"] = drawn_figures(page)
         placed = [p for p in page["placements"] if p["kind"] != "unbalanced"]
+        page["text_heavy"] = [(p, share) for p in placed if p["kind"] in ("form", "marked") and is_figure(p["bbox"])
+                              for share in [running_text_share(p["bbox"], page)] if share >= FIGURE_TEXT_HEAVY]
+        heavy = [id(p) for p, _ in page["text_heavy"]]
         content.append(clipped([union(b) for b in blocks.values()] + [p["bbox"] for p in placed]))
-        figures.append(clipped([p["bbox"] for p in placed if is_figure(p["bbox"])]))
+        figures.append(clipped([p["bbox"] for p in placed if is_figure(p["bbox"]) and id(p) not in heavy]))
     boxes = [union(rects) for rects in content if rects]
     inferred = union(boxes) if boxes else None
     area = lambda box: (box[2] - box[0]) * (box[3] - box[1])  # noqa: E731
@@ -1161,6 +1205,12 @@ def check_density(pages):
                                     "vector drawing in the page content counts as text; put it in a figure float and "
                                     "mark it (TikZ: the drawn-figure hooks of render_gate.py) to count it as a figure",
                                     number, [round(v, 2) for v in box]))
+        for placed, share in page.pop("text_heavy"):
+            findings.append(finding("figure-text-heavy", "flag",
+                                    f"{figure_label(placed, page)}: running text covers {share:.0%} of the figure "
+                                    f"(>= {FIGURE_TEXT_HEAVY:.0%}), so it counts as text in the section figure share",
+                                    number, [round(v, 2) for v in placed["bbox"]], round(share, 3),
+                                    figure_name=placed["name"]))
         if any(p["kind"] == "unbalanced" for p in page["placements"]):
             findings.append(finding("figure-mark-unbalanced", "flag",
                                     "marked content (BDC/BMC) is still open at the end of the page's content stream; a "
