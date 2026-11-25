@@ -206,7 +206,17 @@ window: when it runs out the watcher stops with `lease_expired` even while the
 job is still running, so set it beyond the job's expected duration.
 `snapshot_ttl_seconds` (default twice the interval, at least 120) is how long one
 snapshot stays valid. Run `validate-spec` first; it checks these fields
-offline. The monitor writes runtime state under that session's ignored
+offline.
+
+A PanDA monitor reads the BigPanDA JSON API by default. Where that API asks
+for a token, set `target.source` to `pandaclient` and `target.setup` to the
+shell commands that make `from pandaclient import Client` work with the
+user's existing proxy (for ATLAS: `setupATLAS` and `lsetup panda`). The
+monitor runs its read-only queries in a child shell after that setup, so it
+also works under the `systemd` unit. The setup only prepares the environment
+and never creates or renews a credential. pandaclient gives no task event
+totals: the snapshot records `events` as null and adds an attention, so check
+output events after the task ends. The monitor writes runtime state under that session's ignored
 `monitor/` directory:
 
 - `latest.json`: atomic normalized snapshot with an expiry timestamp.

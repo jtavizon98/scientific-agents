@@ -139,6 +139,11 @@ def validate_panda_spec(spec: dict[str, Any]) -> None:
     expected = spec.get("expected", {})
     if not str(target.get("task_id", "")).isdigit():
         raise MonitorError("PanDA target.task_id must be numeric")
+    source = target.get("source", "bigpanda")
+    if source not in {"bigpanda", "pandaclient"}:
+        raise MonitorError("PanDA target.source must be bigpanda or pandaclient")
+    if source == "pandaclient" and not str(target.get("setup", "")).strip():
+        raise MonitorError("PanDA target.setup is required for the pandaclient source")
     for field in ("files", "events", "max_attempt", "payload_hard_ceiling"):
         if field not in expected or int(expected[field]) < 0:
             raise MonitorError(f"PanDA expected.{field} is required and non-negative")
@@ -275,7 +280,7 @@ def normalize_panda(
         "files_finished": integer(dsinfo.get("nfilesfinished")),
         "files_failed": integer(dsinfo.get("nfilesfailed")),
         "files_missing": integer(dsinfo.get("nfilesmissing")),
-        "events": integer(dsinfo.get("neventsTot")),
+        "events": None if task.get("source") == "pandaclient" else integer(dsinfo.get("neventsTot")),
         "events_used": integer(dsinfo.get("neventsUsedTot")),
         "events_output": integer(dsinfo.get("neventsOutput")),
         "jobs_listed": len(jobs),
@@ -301,7 +306,9 @@ def normalize_panda(
         invariants.append(f"owner drift: {owner!r}")
     if observed["files"] != integer(expected["files"]):
         invariants.append(f"file-count drift: {observed['files']}")
-    if observed["events"] != integer(expected["events"]):
+    if observed["events"] is None:
+        attentions.append("event count not available from this source; check output events after the task ends")
+    elif observed["events"] != integer(expected["events"]):
         invariants.append(f"event-count drift: {observed['events']}")
     if observed["max_job_attempt"] > integer(expected["max_attempt"]):
         invariants.append(f"job attempt exceeded: {observed['max_job_attempt']}")
@@ -354,8 +361,89 @@ def normalize_panda(
     }
 
 
+# Runs under the spec's `setup` (for example `lsetup panda`) in a child shell, so the monitor's
+# own Python needs no pandaclient. Read-only calls; prints one JSON object.
+PANDACLIENT_FETCH = r"""
+import collections, json, sys
+from pandaclient import Client
+tid = int(sys.argv[1])
+def ok(answer, what):
+    code, value = answer
+    if code != 0:
+        sys.exit(f"{what} failed: {code} {str(value)[:200]}")
+    return value
+params = ok(Client.getTaskParamsMap(tid), "getTaskParamsMap")
+status = ok(Client.getTaskStatus(tid), "getTaskStatus")
+sets = ok(Client.get_files_in_datasets(tid, "input"), "get_files_in_datasets")
+ids = sorted(ok(Client.getPandaIDsWithTaskID(tid), "getPandaIDsWithTaskID") or [])
+jobs = []
+for i in range(0, len(ids), 500):
+    for job in ok(Client.getJobStatus(ids[i:i + 500]), "getJobStatus") or []:
+        if job is not None:
+            jobs.append({a.lower(): getattr(job, a) for a in job._attributes})
+states = collections.Counter(f["status"] for ds in sets for f in ds["files"])
+print(json.dumps({"task_id": tid, "task_name": params.get("taskName"), "owner": params.get("userName"),
+                  "status": status, "file_states": states, "jobs": jobs, "job_ids": len(ids)}, default=str))
+"""
+
+
+def pandaclient_payloads(raw: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """BigPanDA-shaped task and jobs payloads from the pandaclient fetch.
+
+    pandaclient has no task event totals, so the task is marked with its source and
+    the event check becomes an attention. JobSpec writes unset fields as the string NULL.
+    """
+    states = raw.get("file_states") or {}
+    task = {
+        "source": "pandaclient",
+        "jeditaskid": raw["task_id"],
+        "taskname": raw.get("task_name"),
+        "username": raw.get("owner"),
+        "status": raw.get("status"),
+        "dsinfo": {
+            "nfiles": sum(states.values()),
+            "nfilesfinished": states.get("finished", 0),
+            "nfilesfailed": states.get("failed", 0),
+            "nfilesmissing": states.get("missing", 0) + states.get("lost", 0),
+        },
+    }
+    jobs = [
+        {key: (None if value == "NULL" else value) for key, value in job.items()}
+        for job in raw.get("jobs") or []
+    ]
+    by_status = collections.Counter(str(job.get("jobstatus")) for job in jobs)
+    missing = integer(raw.get("job_ids")) - len(jobs)
+    if missing > 0:
+        by_status["unreadable"] += missing
+    summary = [{"kname": k, "kvalue": v} for k, v in by_status.items()]
+    return task, {"jobs": jobs, "selectionsummary": [{"field": "jobstatus", "list": summary}]}
+
+
+def fetch_pandaclient(task_id: str, setup: str, timeout: int = 600) -> dict[str, Any]:
+    command = f"{setup} >/dev/null 2>&1\npython3 -c \"$PANDACLIENT_FETCH\" {int(task_id)}\n"
+    try:
+        completed = subprocess.run(
+            ["bash", "-c", command],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            env={**os.environ, "PANDACLIENT_FETCH": PANDACLIENT_FETCH},
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise TransportError(f"pandaclient fetch failed: {exc}") from exc
+    lines = [line for line in completed.stdout.splitlines() if line.startswith("{")]
+    if completed.returncode != 0 or not lines:
+        raise TransportError(
+            f"pandaclient fetch exited {completed.returncode}: {completed.stderr.strip()[-300:]}"
+        )
+    return json.loads(lines[-1])
+
+
 def probe_panda(spec: dict[str, Any]) -> dict[str, Any]:
     task_id = str(spec["target"]["task_id"])
+    if spec["target"].get("source") == "pandaclient":
+        raw = fetch_pandaclient(task_id, spec["target"]["setup"])
+        return normalize_panda(*pandaclient_payloads(raw), spec)
     hard_ceiling = integer(spec["expected"]["payload_hard_ceiling"])
     display_limit = max(1000, min(10000, hard_ceiling + 1000))
     task_url = f"https://bigpanda.cern.ch/task/{task_id}/?json=1"

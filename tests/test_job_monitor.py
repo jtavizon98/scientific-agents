@@ -124,6 +124,86 @@ class PandaTests(unittest.TestCase):
         self.assertEqual(monitor.panda_job_kind(panda_job()), "payload")
 
 
+FAKE_CLIENT = """
+class _Job:
+    _attributes = ("PandaID", "jobStatus", "transformation", "attemptNr", "computingSite",
+                   "pilotErrorCode", "pilotErrorDiag", "nInputDataFiles", "inputFileBytes", "nEvents")
+    def __init__(self, pid, status, code=0, diag="NULL"):
+        self.PandaID, self.jobStatus, self.transformation = pid, status, "runGen-00-00-02"
+        self.attemptNr, self.computingSite = 1, "SITE"
+        self.pilotErrorCode, self.pilotErrorDiag = code, diag
+        self.nInputDataFiles, self.inputFileBytes, self.nEvents = "NULL", "NULL", 0
+JOBS = {1: _Job(1, "finished"), 2: _Job(2, "failed", 1305, "payload crashed"), 3: None}
+def getTaskParamsMap(t): return 0, {"taskName": "user.test.task/", "userName": "Test User"}
+def getTaskStatus(t): return 0, "running"
+def get_files_in_datasets(t, kind):
+    return 0, [{"dataset": {"name": "ds"}, "files": [{"lfn": f"f{i}", "status": "finished" if i < 4 else "ready"}
+                                                    for i in range(10)]}]
+def getPandaIDsWithTaskID(t): return 0, list(JOBS)
+def getJobStatus(ids): return 0, [JOBS[i] for i in ids]
+"""
+
+
+class PandaClientSourceTests(unittest.TestCase):
+    def fake_setup(self, tmp):
+        package = Path(tmp) / "pandaclient"
+        package.mkdir()
+        (package / "__init__.py").write_text("")
+        (package / "Client.py").write_text(FAKE_CLIENT)
+        return f"export PYTHONPATH={tmp}"
+
+    def spec(self, setup, **expected):
+        spec = panda_spec(**expected)
+        spec["target"] = {"task_id": 123, "source": "pandaclient", "setup": setup}
+        return spec
+
+    def test_probe_reads_files_jobs_and_failures_through_pandaclient(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = monitor.probe_panda(self.spec(self.fake_setup(tmp), max_attempt=3))
+        observed = result["observed"]
+        self.assertEqual((observed["files"], observed["files_finished"]), (10, 4))
+        self.assertEqual(observed["jobs_by_status"], {"finished": 1, "failed": 1})
+        self.assertEqual([(f["pandaid"], f["piloterrorcode"], f["piloterrordiag"])
+                          for f in observed["failures"]], [(2, 1305, "payload crashed")])
+
+    def test_unreadable_job_and_unknown_events_are_reported_not_hidden(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = monitor.probe_panda(self.spec(self.fake_setup(tmp), max_attempt=3))
+        self.assertEqual(result["outcome"], "invariant_violation")
+        self.assertTrue(any("truncated" in v for v in result["invariants"]))
+        self.assertFalse(any("event-count" in v for v in result["invariants"]))
+        self.assertTrue(any("event count not available" in a for a in result["attentions"]))
+
+    def test_unset_jobspec_fields_are_not_failures(self):
+        task, jobs = monitor.pandaclient_payloads({
+            "task_id": 123, "owner": "Test User", "status": "running", "file_states": {"ready": 10},
+            "jobs": [{"pandaid": 1, "jobstatus": "running", "transformation": "runGen",
+                      "piloterrorcode": 0, "piloterrordiag": "NULL", "attemptnr": 1}],
+            "job_ids": 1})
+        result = monitor.normalize_panda(task, jobs, panda_spec())
+        self.assertEqual(result["observed"]["failures"], [])
+        self.assertEqual(result["outcome"], "active")
+
+    def test_bigpanda_task_without_event_total_still_fails_closed(self):
+        task = panda_task()
+        del task["task"]["dsinfo"]["neventsTot"]
+        result = monitor.normalize_panda(task, jobs_payload([]), panda_spec())
+        self.assertTrue(any("event-count drift" in v for v in result["invariants"]))
+
+    def test_setup_failure_is_a_transport_error(self):
+        with self.assertRaises(monitor.TransportError):
+            monitor.probe_panda(self.spec("false"))
+
+    def test_spec_needs_setup_and_a_known_source(self):
+        spec = panda_spec()
+        spec["target"] = {"task_id": 123, "source": "pandaclient"}
+        with self.assertRaises(monitor.MonitorError):
+            monitor.validate_panda_spec(spec)
+        spec["target"] = {"task_id": 123, "source": "elsewhere", "setup": "true"}
+        with self.assertRaises(monitor.MonitorError):
+            monitor.validate_panda_spec(spec)
+
+
 class SlurmTests(unittest.TestCase):
     def spec(self, indices=(0, 1)):
         return {
