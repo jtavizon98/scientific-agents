@@ -4,7 +4,7 @@ description: Review a codebase for deepening opportunities: scope by hot spots o
 disable-model-invocation: true
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/mattpocock/skills/blob/abeeaf9/skills/engineering/improve-codebase-architecture/SKILL.md
+  source: https://github.com/mattpocock/skills/blob/3744ea9/skills/engineering/improve-codebase-architecture/SKILL.md
   adapted-for: scientific libraries and analysis code
 ---
 

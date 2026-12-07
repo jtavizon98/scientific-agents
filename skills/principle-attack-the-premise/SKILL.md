@@ -3,7 +3,7 @@ name: principle-attack-the-premise
 description: Apply when two or more fixes that share one assumption have failed the same check.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/cursor/plugins/blob/1ba91fc/pstack/skills/principle-attack-the-premise/SKILL.md
+  source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/principle-attack-the-premise/SKILL.md
   adapted-for: scientific work
 ---
 

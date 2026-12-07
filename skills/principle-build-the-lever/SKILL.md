@@ -3,7 +3,7 @@ name: principle-build-the-lever
 description: Apply to any non-trivial edit, migration, comparison or check. Build the script that does the work or proves it instead of doing or checking it by hand.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/cursor/plugins/blob/1ba91fc/pstack/skills/principle-build-the-lever/SKILL.md
+  source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/principle-build-the-lever/SKILL.md
   adapted-for: scientific work
 ---
 

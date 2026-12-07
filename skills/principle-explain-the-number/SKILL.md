@@ -3,7 +3,7 @@ name: principle-explain-the-number
 description: Apply before you measure, and before you trust, report or act on a measured number such as a yield, an efficiency, a ratio or a timing.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/cursor/plugins/blob/1ba91fc/pstack/skills/principle-explain-the-number/SKILL.md
+  source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/principle-explain-the-number/SKILL.md
   adapted-for: scientific work
 ---
 

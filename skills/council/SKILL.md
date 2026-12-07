@@ -3,7 +3,7 @@ name: council
 description: Independent review by one strong model from each reachable provider, in parallel, with verdicts, an optional rubric score, a two-round limit and a recorded result. Use when the user says "council", and for the required independent review of a physics, statistical or numerical conclusion.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/t3dotgg/tstack/blob/11e37a7/skills/council/SKILL.md
+  source: https://github.com/t3dotgg/tstack/blob/1a1d7b0/skills/council/SKILL.md
   adapted-for: scientific work
 ---
 
@@ -32,6 +32,8 @@ Ask each for:
 
 When the work is graded while it is iterated on, name a rubric in the brief and ask each member for its scores beside the verdict. For reports and plotbooks use the [review rubric](../report-writing/references/review-rubric.md). Without a named rubric, ask for no score. A score never replaces the verdict and never closes a finding.
 
+For a code review, tell members not to mark down a narrow fix, a cosmetic change or a rare edge case for lacking a permanent test when the author shows evidence that it works, and to flag new tests that add little or repeat existing ones.
+
 ## Rounds
 
 One full review pass by every member is one round. Do not wait idle: when a review arrives, check its findings against the work and decide what to fix while the others run. Do not edit files a member is still reviewing. Wait for every member unless the project's settings mark one as non-blocking; a non-blocking member's late review is feedback, and its verdict and score are not recorded.
@@ -44,7 +46,7 @@ Stop reviewing when every member accepts, or after the second round. What is sti
 - A disagreement of judgment that no run can settle: if it would change a scientific claim, ask the user; otherwise take a default, record it under "Agent defaults (unreviewed)" in `STATE.md` and continue ([decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report)).
 - Gated actions keep their gates whatever the reviews say.
 
-Keep the scope fixed. A finding outside the question under review goes to the leftovers, not into this round.
+Keep the scope fixed. A finding outside the question under review goes to the leftovers, not into this round. Once the real defects are fixed, do not add tests or helper functions only to answer optional comments or to raise a score.
 
 ## Record
 

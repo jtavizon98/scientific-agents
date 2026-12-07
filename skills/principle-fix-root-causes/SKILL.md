@@ -3,7 +3,7 @@ name: principle-fix-root-causes
 description: Apply when debugging a failure or chasing a discrepancy between two results. Trace the symptom back to the first place something went wrong and fix it there.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/cursor/plugins/blob/1ba91fc/pstack/skills/principle-fix-root-causes/SKILL.md
+  source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/principle-fix-root-causes/SKILL.md
   adapted-for: scientific work
 ---
 

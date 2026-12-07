@@ -4,6 +4,7 @@ description: Use when the same mistakes keep recurring in a repository, to make 
 license: MIT; complete terms in LICENSE.txt
 metadata:
   source: https://github.com/cursor/plugins/blob/1ba91fc/pstack/skills/correct/SKILL.md
+  also-source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/no-prose/SKILL.md
   adapted-for: scientific work
 ---
 
@@ -20,7 +21,7 @@ Read recent commits, reverts, review files, session records (`STATE.md`, `RESULT
 ## Fix each class at the highest level that works
 
 1. **Eliminate it by structure.** One owner per quantity and one supported way per task: one config for the luminosity or normalization, one function that applies weights, one source for a list that was kept in sync by hand. Delete old scripts and dead paths an agent would copy.
-2. **Enforce it with a check whose error names the fix.** A validation assertion in the analysis code (weights present, sample list complete, units declared), a render gate or source check that fails the build, a lint rule. Name the file or function to use instead. If the pattern is already common, fail only when a change adds more.
+2. **Enforce it with a check whose error names the fix.** A validation assertion in the analysis code (weights present, sample list complete, units declared), a render gate or source check that fails the build, a lint rule. Name the file or function to use instead. If the pattern is already common, fail only when a change adds more. Once the check fails on a real violation, delete the instruction text it replaces; never keep both. Keep an operational or safety rule as text until the check that replaces it exists and passes.
 3. **Test the behavior.** A unit test on synthetic data with a known answer. Fix or delete any test that still passes when the behavior breaks, or fails when only internals change.
 4. **Write instruction text last,** only for judgment calls. Nothing fails when an agent skips it.
 

@@ -3,7 +3,7 @@ name: unslop
 description: Cut AI tells from any writing while keeping scientific precision, calibrated uncertainty and the author's voice. Use on responses, progress updates, reports, documentation and commit messages.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/cursor/plugins/blob/bc697d0/pstack/skills/unslop/SKILL.md
+  source: https://github.com/cursor/plugins/blob/dc596cc/pstack/skills/unslop/SKILL.md
   adapted-for: scientific and engineering work
 ---
 

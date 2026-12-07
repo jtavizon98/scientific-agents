@@ -3,7 +3,7 @@ name: grilling
 description: Use when the user asks to grill or stress-test a plan, decision, or idea, or when project instructions require a pre-implementation decision pass. Inspects facts, resolves dependent decisions in rounds, and requires a confirmed decision record.
 license: MIT; complete terms in LICENSE.txt
 metadata:
-  source: https://github.com/mattpocock/skills/blob/a496f55/skills/productivity/grilling/SKILL.md
+  source: https://github.com/mattpocock/skills/blob/3744ea9/skills/productivity/grilling/SKILL.md
   adapted-for: research projects and consequential-work boundaries
 ---
 
