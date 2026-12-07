@@ -30,7 +30,7 @@ enforcer that is broken twice gets one.
 | A skill's `name` matches its folder and it has a description | `tools/check_repo.py` (CI) |
 | Relative Markdown links resolve | `tools/check_repo.py` (CI) |
 | An adapted skill keeps its upstream licence file | `tools/check_repo.py` (CI) |
-| Adapted skills follow upstream changes by review, never silently | `tools/check_upstream.py`, weekly issue (`.github/workflows/upstream.yml`) |
+| Adapted skills follow upstream changes by review, never silently | `tools/check_upstream.py`, weekly run that fails on drift (`.github/workflows/upstream.yml`) |
 | Scripts keep their tested behavior | `pytest` (CI); TeX-dependent tests run locally only |
 | A rendered PDF is checked before visual review | `render_gate.py gate` in render-review |
 | Credentials, private research and transcripts stay out | review before publication (no automatic check) |

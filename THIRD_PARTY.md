@@ -2,8 +2,8 @@
 
 These skills adapt MIT-licensed upstream skills. Each keeps its upstream terms
 in its `LICENSE.txt` and names its source commit in its frontmatter
-(`metadata.source`). A weekly check opens an issue when an upstream changes;
-nothing is merged automatically.
+(`metadata.source`). A weekly check fails when an upstream changes, until the
+reviewed pin is bumped; nothing is merged automatically.
 
 | Skill | Upstream | Commit |
 | --- | --- | --- |

@@ -5,23 +5,24 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write
 concurrency: { group: upstream-drift, cancel-in-progress: false }
 jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check pins and file issues
+      # A change (exit 1) or an API error (exit 2) fails the run, and GitHub
+      # emails the failure. Acknowledge a reviewed change by bumping its pin.
+      - name: Check pins
         run: |
-          # Changes (exit 1) are reported as issues; only API errors (exit 2) fail the job.
-          python tools/check_upstream.py --json > report.json || status=$?
-          python tools/upstream_issues.py < report.json
-          if [ "${status:-0}" = 2 ]; then exit 2; fi
+          status=0
+          python tools/check_upstream.py > report.txt || status=$?
+          cat report.txt
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

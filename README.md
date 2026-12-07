@@ -105,8 +105,9 @@ it as BibTeX or APA. Give the commit you used.
 ## Reuse and provenance
 
 CI runs the tests, a skill-metadata check and a link check on every push. A
-weekly job opens an issue when an upstream skill this repository adapted
-changes; adopting the change is a reviewed edit.
+weekly job fails, and GitHub emails the failure, when an upstream skill this
+repository adapted changes; adopting the change is a reviewed edit, and bumping
+the pin acknowledges it.
 
 First-party material is [MIT licensed](LICENSE). Keep the
 [third-party notices](THIRD_PARTY.md) when you copy adapted skills.
