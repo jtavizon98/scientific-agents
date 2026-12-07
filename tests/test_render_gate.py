@@ -1081,11 +1081,11 @@ class GateTest(unittest.TestCase):
         self.assertEqual([f["check"] for f in record["blocking"]], ["diff-refused"])
 
 
+@needs("pdflatex", "pdftotext")
 class TextPolicyTest(unittest.TestCase):
     """--required-text and --forbid-text on synthetic documents."""
 
     def setUp(self):
-        needs("pdflatex", "pdftotext")
         self.folder = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.folder)
         self.session = self.folder / "session"
@@ -1200,6 +1200,7 @@ class TextPolicyTest(unittest.TestCase):
         self.assertEqual((code, record["blocking"], len(record["waivers"]["applied"])), (0, [], 1))
 
 
+@needs("pdflatex", "pdftotext")
 class StatusRecordTest(unittest.TestCase):
     """--status: one record of item states checked on every page."""
 
@@ -1216,7 +1217,6 @@ class StatusRecordTest(unittest.TestCase):
              "Open-cone variant & settled\\\\ Sample v1 & superseded\\end{tabular}\\par End of map.")
 
     def setUp(self):
-        needs("pdflatex", "pdftotext")
         self.folder = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.folder)
 
