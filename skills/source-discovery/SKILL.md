@@ -5,6 +5,11 @@ description: Find and inspect sources for scientific claims, including bounded d
 
 # Source discovery
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/source-discovery.md`, then the project's `.agents/prefs/source-discovery.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Start from the questions and claims to resolve. Read existing references and
 reading copies before repeating discovery. Prefer the source that owns the claim:
 a paper for a published method, implementation for code behavior, and recorded

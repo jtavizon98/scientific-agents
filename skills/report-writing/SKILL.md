@@ -5,6 +5,11 @@ description: Use when creating, extending, restructuring, or reviewing substanti
 
 # Report Writing
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/report-writing.md`, then the project's `.agents/prefs/report-writing.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Treat a report as a designed explanation, not an append-only record. Find and
 read the project's owning report-production or writing workflow before editing;
 that workflow is authoritative when it conflicts with this skill. If the project

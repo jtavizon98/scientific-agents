@@ -5,6 +5,11 @@ description: Coordinate work across agent sessions, GUI and terminal clients or 
 
 # Session coordination
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/session-coordination.md`, then the project's `.agents/prefs/session-coordination.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Core rules, then one reference per situation. Templates for durable session
 records are in `references/templates/`.
 

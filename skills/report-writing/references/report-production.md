@@ -271,6 +271,24 @@ current step highlighted) is a macro in the same folder. Moving an existing
 diagram into an asset is a no-change edit: rebuild and compare the rendered
 pages with those of the build before the move; they must be identical.
 
+### Figures carry the argument
+
+- **Argue with plots.** A claim a plot can show gets a plot. Text carries what
+  a plot cannot, and a table only what does not fit a plot. The settings may
+  set a minimum figure share per section (the render gate's
+  `--min-section-figure-share`): it is a floor, never a target to reach by
+  cutting the text that links the figures.
+- **Flow.** Each section opens with its claim. Each figure is introduced by
+  what to look at and followed by what it shows and where that leads, so the
+  section reads as one argument, not a run of plots.
+- **Figure size.** Size a figure by its printed text: at its placed width its
+  labels print at about the size of the other figures' (6 to 8 pt). Never
+  enlarge a figure to raise its section's figure share.
+- **Upright pages.** Keep every page portrait with no rotation flag. Set a wide
+  table or figure sideways on an upright page (`lscape`), not with `pdflscape`
+  or rotation metadata, unless the reader asks; readers rotate the view
+  themselves. The render gate's `--forbid-rotation` checks it.
+
 ### Headlines, choices and colour
 
 Use the template's boxes ([template/report.tex](template/report.tex)):

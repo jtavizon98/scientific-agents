@@ -9,6 +9,11 @@ metadata:
 
 # Reflect
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/reflect.md`, then the project's `.agents/prefs/reflect.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Mine the current session for durable lessons, then route each to a concrete edit in the file that owns the rule.
 
 Invoke when the user asks to reflect. Skip when the session is trivial, off-topic, or already handled correctly by an existing skill. A one-off is not a lesson.
@@ -23,7 +28,7 @@ Scan for mistakes and the corrections they drew, stated preferences, decisions a
 
 - the rule, as one sentence that generalizes;
 - the evidence, a quote or turn;
-- the owner: a skill in this repo, or the project's instruction file or personal overlay (for example `PERSONAL.md`). Route only to files the session used or should have used. A skill that was visible but did not trigger gets a description fix.
+- the owner: a skill in this repo, the project's instruction file, or the settings file of the skill concerned (the user's `~/.config/agent-prefs/<skill>.md` for a preference that holds in every project, the project's `.agents/prefs/<skill>.md` for one that holds here). Route only to files the session used or should have used. A skill that was visible but did not trigger gets a description fix.
 
 Keep a lesson only if it will still hold in six months and would change what a future agent does. Read the owning file first and drop what it already says clearly. Drop details that change, such as commit SHAs, versions and counts.
 

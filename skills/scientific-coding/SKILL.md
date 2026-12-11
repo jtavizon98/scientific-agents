@@ -5,6 +5,11 @@ description: Write, revise, or reconstruct scientific code with readable scienti
 
 # Scientific coding
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/scientific-coding.md`, then the project's `.agents/prefs/scientific-coding.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Make the scientific transformation and the reasons for its implementation
 inspectable. Read the owning repository's instructions, scientific sources,
 current implementation, and relevant workflow. Preserve native framework

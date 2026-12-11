@@ -88,6 +88,23 @@ MuPDF and Poppler command-line tools from your system package manager; see the
 [dependency list](skills/render-review/references/workflow.md#dependencies-and-policy-tuning).
 Citation checks need Biber. TeX is needed only to build your own reports.
 
+## Settings
+
+Each skill reads two optional files before it starts:
+
+- `~/.config/agent-prefs/<skill>.md`: your preferences that hold in every
+  project, such as a typeface, how you present or which reviewers you use.
+  Dotfiles are a good home for them.
+- `.agents/prefs/<skill>.md` at the project root: this project's paths, script
+  calls, approvers and conventions. It wins on a conflict.
+
+Settings set values and add rules; they never relax a skill's checks or
+approval gates. Put each rule in the file of the skill that acts on it, so it
+arrives when that skill loads: a long file read once at the start of a session
+is easy to lose. Subagents load no skills, so a delegation brief names the
+settings that apply ([brief template](skills/session-coordination/references/templates/BRIEF.md)).
+A rule every user should follow belongs in the skill itself.
+
 ## Plotting
 
 [analyb](https://github.com/jtavizon98/analyb) is the plotting library these

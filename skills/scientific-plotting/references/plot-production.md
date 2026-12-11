@@ -158,13 +158,15 @@ the library and the applicable recipe.
 
 - Use the library's serif/STIX MathText style, inward ticks, appropriate minor
   ticks, compact legend and reserved label space. Preserve sample-to-color roles
-  from the applicable recipe, not Matplotlib's default cycling.
+  from the applicable recipe, not Matplotlib's default cycling. One palette
+  holds across every page of a study, diagnostic and weight pages included.
 - Use a shared x-axis with the ratio panel underneath for established 1D
   comparison families; preserve their relative panel sizes and ratio limits.
   A side-by-side ratio axis is not the accepted substitute.
-- Plots stand mostly on their own. The legend and colour key sit inside the
-  plot. Axis labels state the compared quantity with the stages substituted,
-  e.g. (N_B - N_A)/N_A, so no title or separate key is needed. Avoid in-figure
+- Plots stand mostly on their own. The experiment label, the legend and the
+  colour key sit inside the axes, so a crop cannot cut them. Axis labels state
+  the plotted quantity in the notation of the note, so no title or separate key
+  is needed. Avoid in-figure
   titles for ordinary 1D histograms; use the notation of the note or paper,
   disambiguate object rank where necessary, and give actual units. A plotbook
   page has no explanation block at its top. A plot whose reading is not obvious
@@ -278,7 +280,8 @@ fallback.
 
 A log axis shows the data, not the empty decades around it. Set the floor from
 the populated core of the distribution, not from sparse tail bins, and keep the
-headroom to what the legend and labels need. Markers have one size on the
+headroom to what the legend and labels need (the settings may cap it in
+decades). Markers have one size on the
 printed page across every figure of a document, set once where figures are
 saved, not per plot or from the bin width: a reader compares pages, and a size
 that changes between them reads as a difference in the data. Where markers at

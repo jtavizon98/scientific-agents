@@ -9,6 +9,11 @@ metadata:
 
 # Ketchup
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/ketchup.md`, then the project's `.agents/prefs/ketchup.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Catch the user up on what changed since the last message they wrote before asking for the catch-up, and help them understand each change, not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications, subagent results and relay messages are not their messages. Assume the user remembers their last message and nothing after it.
 
 ## Gather

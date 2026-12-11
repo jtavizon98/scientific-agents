@@ -5,6 +5,11 @@ description: Wait for PanDA, Slurm or dependency jobs that outlive the current s
 
 # Long-job continuation
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/long-job-continuation.md`, then the project's `.agents/prefs/long-job-continuation.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Read [long-running jobs](references/long-running-jobs.md) before registering a
 wait. For SSH, shared control masters and scheduler rules see
 [remote work](references/remote-work.md).

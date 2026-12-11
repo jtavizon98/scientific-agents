@@ -9,6 +9,11 @@ metadata:
 
 # Council
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/council.md`, then the project's `.agents/prefs/council.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Bring in one reviewer per model provider, so that a blind spot shared by one model family does not pass review unseen.
 
 ## Before the review
@@ -17,11 +22,11 @@ Fix what you already know is wrong and run the checks that apply (tests, the ren
 
 ## Members
 
-Use the members and efforts the project's settings name. Without them, use the strongest model of each provider you can reach at high reasoning effort or above, and name the choice in the record. Use the harness's subagents, or the route the project's settings name for providers the harness does not expose. A fresh session of the author's own model family counts as a member; the author's session does not. If a provider or a named member cannot be reached, say so in the result. Never fill the seat with another model.
+Use the members and efforts the settings name. Without them, use the strongest model of each provider you can reach at high reasoning effort or above, and name the choice in the record. Use the harness's subagents for its own models. For another provider, use a native tool that starts another harness's agent when the harness has one, otherwise the route the settings name (such as a shell command). A fresh session of the author's own model family counts as a member; the author's session does not. If a provider or a named member cannot be reached, say so in the result. Never fill the seat with another model.
 
 ## The brief
 
-Give every member the same self-contained brief: the question the work answers, the artifact or diff, the evidence it rests on, and the decisions already settled that are not under review. Give them the work, not your conclusion about it. Members work read-only and do not see each other's reviews.
+Give every member the same self-contained brief: the question the work answers, the artifact or diff, the evidence it rests on, the decisions already settled that are not under review, and the settings of the skills the work follows, so members do not re-raise what the user has already decided. Give them the work, not your conclusion about it. Members work read-only and do not see each other's reviews.
 
 Ask each for:
 

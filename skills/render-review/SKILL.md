@@ -5,6 +5,11 @@ description: Check a rendered PDF report or plotbook mechanically before visual 
 
 # Render review
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/render-review.md`, then the project's `.agents/prefs/render-review.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Read [the procedure](references/workflow.md). The checker is
 `scripts/render_gate.py` in this skill; run it with the project's Python
 environment. It needs Python 3.10 or newer, Pillow, and the MuPDF and Poppler

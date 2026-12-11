@@ -30,16 +30,19 @@ them useful: rules that live in one place and reach every agent you use.
 Work plainly for a while, watch where agents fail, and add a skill or a check when the
 same failure shows up twice.
 
-\section{Keep your settings in an overlay}
+\section{Keep your settings beside each skill}
 
 \begin{headline}
   Do not edit a shared skill to record where your files are or who approves a cleanup.
-  Keep those facts in one personal file and let the skills say ``the user'' and ``the
-  project''.
+  Keep those facts in a settings file for the skill that acts on them, and let the skills
+  say ``the user'' and ``the project''.
 \end{headline}
 
-The personal file sits next to your project's agent instructions, for example
-\code{PERSONAL.md}. Table~\ref{tab:yours-owners} shows where each kind of rule belongs.
+Every skill reads \code{\textasciitilde/.config/agent-prefs/<skill>.md} (your preferences in
+every project, kept in your dotfiles) and then \code{.agents/prefs/<skill>.md} in the project,
+which wins on a conflict. A rule placed there arrives when its skill loads; one long personal
+file read at the start of a session is easy to lose. Table~\ref{tab:yours-owners} shows where
+each kind of rule belongs.
 
 \begin{table}[H]
   \small
@@ -49,10 +52,13 @@ The personal file sits next to your project's agent instructions, for example
     \midrule
     How anyone should work & A shared skill; change it upstream so everyone gets it. \\
     \rowcolor{ctpSurface0!30}
-    How you work here & The personal overlay: paths, script calls, approvers, delivery. \\
+    How you work everywhere & Your settings, \code{\textasciitilde/.config/agent-prefs/<skill>.md}:
+    typefaces, how you present, which reviewers you use. \\
+    How you work here & The project's settings, \code{.agents/prefs/<skill>.md}: paths, script
+    calls, approvers, delivery. \\
+    \rowcolor{ctpSurface0!30}
     What the analysis agreed & The analysis repository or its notes: definitions,
     conventions, supervisor decisions. \\
-    \rowcolor{ctpSurface0!30}
     What happened this week & Session records: \code{BRIEF.md}, \code{STATE.md},
     \code{RESULT.md}. \\
     \bottomrule
@@ -74,7 +80,7 @@ The personal file sits next to your project's agent instructions, for example
   \begin{tikzpicture}[node distance=6mm and 12mm]
     \node[work,text width=36mm] (task) {A task taught something};
     \node[work,text width=36mm,right=of task] (reflect) {\code{reflect}};
-    \node[result,text width=50mm,right=of reflect] (own) {Edit the skill, overlay or
+    \node[result,text width=50mm,right=of reflect] (own) {Edit the skill, settings or
       analysis file that owns each rule};
     \node[work,text width=36mm,below=8mm of task] (again) {The same correction a second
       time};
@@ -102,7 +108,7 @@ The personal file sits next to your project's agent instructions, for example
 
 Agents proceed on reversible work and on defensible scientific defaults, and every
 default stays visible until you review it. If your branches are shared, or your review
-inbox is a shared folder, say so in your overlay and the gates move accordingly
+inbox is a shared folder, say so in your settings and the gates move accordingly
 \cite[Decide, record, report]{skill:actions}.
 
 \section{Stay current without being dragged along}

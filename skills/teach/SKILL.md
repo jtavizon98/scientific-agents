@@ -10,6 +10,11 @@ metadata:
 
 # Teach
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/teach.md`, then the project's `.agents/prefs/teach.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Explain what a thing is, how it works and why it is built that way, in one plain account at the person's pace. The goal is that they understand it. Change nothing.
 
 1. **Pick what they should leave understanding.** Choose a few points from why they ask (about to change it, review it, debug it, present it, write about it) and what they already know, both read from the conversation. Skip what they plainly know. Put the depth where the question is.

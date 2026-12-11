@@ -10,6 +10,11 @@ metadata:
 
 # Correct
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/correct.md`, then the project's `.agents/prefs/correct.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 The same mistakes keep getting corrected. Change the repository so the next agent cannot make them.
 
 Assume every contributor is an agent that sees only the files it opened, copies the nearest example and takes the shortest path that works. A change that looks right from one file should be right for the whole repository.
@@ -31,7 +36,7 @@ Fix the most frequent classes now, one commit each, and prove each new check fai
 
 ## Keep the rule table
 
-Keep a table in the project's agent instruction file or its personal overlay (for example `PERSONAL.md`) pairing each rule with what enforces it:
+Keep a table in the project's agent instruction file, or in one file it links, pairing each rule with what enforces it:
 
 | Rule | Enforced by |
 | --- | --- |

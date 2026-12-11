@@ -9,6 +9,11 @@ metadata:
 
 # Scientific mode
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/scientific-mode.md`, then the project's `.agents/prefs/scientific-mode.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Sibling skills live at `../<name>/SKILL.md` from this file. Put this file's
 path in every delegate brief so the delegate reads it too.
 

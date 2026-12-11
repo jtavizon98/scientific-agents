@@ -17,7 +17,8 @@ Keep scientific definitions in their analysis owner; plotting tools should not
 silently choose normalization, covariance or scientific acceptance criteria.
 
 Use the project's Python environment for tests; do not install into system Python.
-Publication and local implementation are separate actions. Review exact staged
+Approved changes go straight to `main`, without a topic branch; Git history is
+the rollback. Publication and local implementation are separate actions. Review exact staged
 content and target before publishing. No force-push as incidental maintenance.
 
 ## Rules and what enforces them

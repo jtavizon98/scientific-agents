@@ -5,6 +5,11 @@ description: Adapt an existing scientific plotting or report pipeline to emit ev
 
 # Plotting integration
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/plotting-integration.md`, then the project's `.agents/prefs/plotting-integration.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Read [plot evidence](references/plot-evidence.md). Inspect the actual plotting
 entry point, scientific definition owners, saving/composition path and imported
 library revision. Preserve the user's plotting library and conventions.

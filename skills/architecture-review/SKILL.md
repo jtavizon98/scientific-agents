@@ -10,6 +10,11 @@ metadata:
 
 # Architecture review
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/architecture-review.md`, then the project's `.agents/prefs/architecture-review.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Find refactors that turn shallow modules into deep ones, ranked by evidence.
 This is a read-only pass that ends in a decision record, not in edits.
 

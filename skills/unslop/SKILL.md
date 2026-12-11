@@ -9,6 +9,11 @@ metadata:
 
 # Unslop
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/unslop.md`, then the project's `.agents/prefs/unslop.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning, technical precision and calibrated uncertainty, and match the intended tone and the author's voice.
 
 ## Patterns to detect and fix

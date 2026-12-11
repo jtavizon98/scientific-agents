@@ -9,6 +9,11 @@ metadata:
 
 # Grilling
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/grilling.md`, then the project's `.agents/prefs/grilling.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Run a read-only alignment pass before implementation. Confirmation of the
 result means the plan is understood; it does not authorize a push, publication,
 remote operation, destructive action, credential change, or other

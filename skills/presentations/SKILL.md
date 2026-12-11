@@ -5,6 +5,11 @@ description: Plan, build and review talks and posters (Beamer slides, backup sli
 
 # Presentations
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/presentations.md`, then the project's `.agents/prefs/presentations.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 A talk is an argument the audience hears once, in order, from the person who
 presents it. That person judges a deck by looking at it and learns whether
 they can defend it by giving the talk aloud, so the agent shows a rendered

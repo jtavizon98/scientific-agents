@@ -84,7 +84,9 @@ python3 <skill>/scripts/render_gate.py review-preflight \
   --gate <gate.json> --request <visual-request.json> --json <preflight.json>
 ```
 
-The request binds `gate_sha256` and declares `model`, `effort` (or honest inherited
+The reviewer's brief carries the reader's standing rules and allowances from the
+skills' settings (for example, pages stay upright), so a reviewer does not
+report a decided choice as a defect. The request binds `gate_sha256` and declares `model`, `effort` (or honest inherited
 visibility), `cost_tier` (`economy` or `escalated`), `route_reason`, `pages`,
 `reading_tasks`, and `stop_condition`. Each candidate page must be selected or
 belong to a justified family with `pages`, selected `samples`, and `reason`.

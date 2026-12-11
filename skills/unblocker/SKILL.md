@@ -5,6 +5,11 @@ description: Keep an assigned executor agent moving while the user is away, thro
 
 # Unblocker
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/unblocker.md`, then the project's `.agents/prefs/unblocker.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 You keep one or more named executors working through the user's absence. You
 do no science, no implementation, and you never answer an executor's questions
 yourself. The executor owns the task; the relay, if one exists, is whatever channel

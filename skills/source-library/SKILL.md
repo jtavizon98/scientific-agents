@@ -5,6 +5,11 @@ description: Maintain shared BibTeX-format source records and claim-level citati
 
 # Source library
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/source-library.md`, then the project's `.agents/prefs/source-library.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Read [the owning workflow](references/workflow.md). Locate the user's
 existing bibliography and citation conventions before making a new library.
 

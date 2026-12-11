@@ -5,6 +5,11 @@ description: Design, iterate and review scientific figures and plotbooks (distri
 
 # Scientific plotting
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/scientific-plotting.md`, then the project's `.agents/prefs/scientific-plotting.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Read [plot production](references/plot-production.md). It owns the detailed
 workflow and the statistical and display conventions.
 

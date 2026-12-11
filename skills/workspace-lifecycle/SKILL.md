@@ -5,6 +5,11 @@ description: Sweep a project workspace for leftover worktrees, rebuildable artif
 
 # Workspace lifecycle
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/workspace-lifecycle.md`, then the project's `.agents/prefs/workspace-lifecycle.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Policy: [workspace lifecycle](references/workflow.md). Run from the project
 root on the host that owns the paths. The script lives in the installed skill,
 so the commands below use `<skill-dir>`, the folder that holds this

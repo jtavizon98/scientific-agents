@@ -9,6 +9,11 @@ metadata:
 
 # Codebase design
 
+Before starting, read this skill's settings where they exist: the user's
+`~/.config/agent-prefs/codebase-design.md`, then the project's `.agents/prefs/codebase-design.md`,
+which wins on a conflict. Settings set values and add rules; they never relax
+this skill's checks or approval gates.
+
 Design **deep modules**: much behavior behind a small interface, placed at a
 clean seam, testable through that interface. Callers get leverage, maintainers
 get locality, and tests have one place to cross.
