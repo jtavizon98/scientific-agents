@@ -5,37 +5,35 @@ description: Find and inspect sources for scientific claims, including bounded d
 
 # Source discovery
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/source-discovery.md`, then the project's `.agents/prefs/source-discovery.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/source-discovery.md`, then `.agents/prefs/source-discovery.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Start from the questions and claims to resolve. Read existing references and
-reading copies before repeating discovery. Prefer the source that owns the claim:
-a paper for a published method, implementation for code behavior, and recorded
-runtime evidence for what actually executed. These answer different questions.
+Start with the questions and claims. Reuse existing reading copies and
+references. For a published method read the paper, for code behavior read the
+implementation, and for what executed inspect runtime evidence.
 
-1. Define the bounded questions, known sources, desired edition and unresolved
-   conflicts. Record whether absence means not found in this search or a supported
-   statement about the source's full coverage.
-2. Inspect accessible sources directly. Record title, author/owner, stable URL or
-   identifier, edition/revision, source date, retrieval date and access restriction.
-   Missing metadata stays unknown. Keep source dates distinct from access dates.
-3. When a source requires an existing signed-in browser or GUI, use the client's
-   supported browser/computer tools and their access rules. A sign-in or bot
-   check on the way is a [user-only step](../session-coordination/SKILL.md#user-only-steps):
-   ask the user to pass it in your browser and read other sources meanwhile. If
-   no browser is available, hand the user or GUI session the exact questions and
-   links. Do not invent a reading or request credential/session-cookie exports.
-4. Capture findings with section, printed page, equation, table or code-revision
-   pinpoints. Separate direct observations, interpretation and proposed actions.
-   Verify OCR/extracted text against the source where symbols or layout matter.
-5. Return the [source handoff](references/source-handoff.md): findings,
-   metadata, conflicts, unread sources and next checks. Retain only the excerpts
-   needed for the task; source copies keep their access and redistribution limits.
-6. Use [source-library](../source-library/SKILL.md) to reconcile citation entries.
-   A receiving agent checks claim support and version before changing conclusions.
+1. Record bounded questions, known sources, desired editions and open
+   conflicts. Record whether the search missed a source or verified its absence.
+2. Inspect accessible originals. Record title, author or owner, stable URL or
+   ID, edition or revision, source and retrieval dates, and access restrictions.
+   Leave unknown metadata unknown.
+3. Use supported browser or computer tools for sources in signed-in sessions,
+   following their access rules. Sign-in or bot checks are
+   [user-only steps](../session-coordination/SKILL.md#user-only-steps). Ask the
+   user to complete the step there and read other sources meanwhile. Without a
+   browser, hand off exact questions and links to the user or a GUI session.
+   Keep credentials and session cookies in the signed-in session. Identify
+   unread sources as unread.
+4. Pinpoint findings by section, printed page, equation, table or code revision.
+   Distinguish observations, interpretations and proposals. Verify OCR or
+   extraction against the original where symbols or layout matter.
+5. Return the [source handoff](references/source-handoff.md) with findings,
+   metadata, conflicts, unread sources and next checks. Keep only needed
+   excerpts and honor access and redistribution restrictions on copies.
+6. Reconcile entries through [source-library](../source-library/SKILL.md).
+   Receivers verify claim support and version before changing conclusions.
 
-Do not call a secondary summary a reading of its cited original. Search results,
-agent memory and chat transcripts are leads, not substitutes for inspecting the
-evidence. Delivery of findings does not establish their scientific acceptance.
+Treat secondary summaries, search results, agent memory and transcripts as
+leads. Read the original before attributing findings to it. Scientific acceptance
+requires its own review after delivery.

@@ -9,13 +9,20 @@ metadata:
 
 # Prove it on the real artifact
 
-Done means checked on the output that was produced: the built PDF, the produced ntuple or histogram, the merged result. A dry run, a proxy or "it compiles" does not count.
+Check the produced PDF, ntuple, histogram or merged result before calling the
+work done. Dry runs, exit codes, timestamps, cached figures and success
+messages are insufficient evidence.
 
-**Why:** Unverified work has unknown correctness. Indirect checks (file timestamps, a zero exit code, a job's own success message, a cached figure) feel cheaper than looking at the output. Acting on a wrong inference costs more than the check.
+- Read the actual event count in the merged file, the number in the built
+  table or the axis in the rendered figure.
+- Verify job liveness from the current scheduler or process state. An output
+  directory alone proves nothing about liveness.
+- If a check fails, first check for stale caches, wrong files or the wrong
+  build directory.
+- Script the comparison when possible and keep the script and output visible.
+  Commit the check only when the result must remain auditable, as for
+  reprocessing or migration.
 
-- **Read the real value.** Open the output file and read the quantity: the event count in the merged file, the number in the built table, the axis in the rendered figure. Do not read a log line about it.
-- **Check liveness directly.** A job is running when the scheduler or the process says so now, not because its output directory exists.
-- **When a check fails, suspect the observation first.** A stale cache, the wrong file or the wrong build directory fails more often than the analysis does.
-- **Script the check when you can.** A script that reruns the same comparison and keeps its output beats an eyeball. Keep it visible to the reader; commit it only when the result must stay auditable, such as a reprocessing or a migration.
-
-For built documents and figures, [render-review](../render-review/SKILL.md) is the mechanical check. For what a number means once it is real, see [Explain the number](../principle-explain-the-number/SKILL.md).
+Use [render-review](../render-review/SKILL.md) to check built documents and
+figures, and [Explain the number](../principle-explain-the-number/SKILL.md)
+to interpret a verified number.

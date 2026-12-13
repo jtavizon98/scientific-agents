@@ -5,93 +5,76 @@ description: Write, revise, or reconstruct scientific code with readable scienti
 
 # Scientific coding
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/scientific-coding.md`, then the project's `.agents/prefs/scientific-coding.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/scientific-coding.md`, then `.agents/prefs/scientific-coding.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Make the scientific transformation and the reasons for its implementation
-inspectable. Read the owning repository's instructions, scientific sources,
-current implementation, and relevant workflow. Preserve native framework
-conventions and the user's scope. Follow the project's decision and domain
-review requirements; this skill does not approve a scientific choice.
+Make the scientific transformation and its rationale inspectable. Read the
+repository instructions, scientific sources, implementation and workflow.
+Follow native framework conventions, scope, and project decision and domain
+review requirements. Reserve scientific approvals for the owning process.
 
 ## Choose the depth
 
-- Small change: explain its reason, cite the supporting evidence, run the
-  relevant check, and update the existing rationale where behavior changed.
-  Do not create a ledger or report merely for using this skill.
-- Substantial implementation or rewrite: establish the stage contract below,
-  keep a concise logical-change record in the code repository, and give the
-  reader a walkthrough of the resulting implementation.
-- Explicit historical reconstruction: additionally read
-  [Reconstruct a trace](references/reconstruction.md). Retain exact ancestry,
-  patches, and evidence sufficient to reconstruct the requested lineage.
-
-For substantial work, read [Scientific implementation](references/implementation.md)
-before designing or editing. For a small change, consult its relevant section
-only when validation, framework composition, or performance needs guidance.
+- For a small change, explain why, cite evidence, run a focused check and update
+  the existing rationale where behavior changes. Use existing records.
+- For substantial work, read [Scientific implementation](references/implementation.md)
+  before design or edits. Set the stage contract, keep a concise logical-change
+  record in the repository and give a walkthrough. For small changes consult
+  only the sections needed for validation, composition or performance.
+- For explicit historical reconstruction, also read
+  [Reconstruct a trace](references/reconstruction.md). Keep exact ancestry,
+  patches and evidence sufficient to recover the requested lineage.
 
 ## Establish the scientific contract
 
-Before substantial implementation, identify the question, authoritative source,
-owning repository and layer, input/output artifacts, named stages, invariants,
-units and boundaries, expected scale, validation oracle, and acceptance evidence.
-Record a performance baseline and regression gate when performance matters.
-State non-goals. Reuse the project's decision record rather than creating a
-parallel policy document. Resolve material scientific and architectural choices
-under its decision process before implementing them.
+Before substantial work, record the question, authoritative source, owning
+repository and layer, inputs and outputs, stages, invariants, units and
+boundaries, expected scale, validation oracle, acceptance evidence and
+non-goals. Add a performance baseline and regression gate when relevant.
+Reuse the project's decision record and resolve material scientific or
+architectural choices there before implementing.
 
 ## Expose the procedure
 
-Keep the top-level path in scientific execution order. Name intermediate values
-and helpers after physical or mathematical meaning. Give each formula, selection,
-weight, normalization, binning, and response convention one implementation owner.
-Independent diagnostic oracles may check that owner without becoming a second
-canonical implementation. When a rule keeps reappearing in several modules or a
-module is hard to test through its interface, apply
-[codebase-design](../codebase-design/SKILL.md), and write the tests per
+Keep the top-level path in scientific order and name values and helpers by
+physical or mathematical meaning. Give each formula, selection, weight,
+normalization, binning and response convention one implementation owner.
+Use independent oracles for diagnosis. Apply
+[codebase-design](../codebase-design/SKILL.md) when a rule recurs across
+modules or a module's interface is hard to test. Follow
 [test behavior, not implementation](../principle-test-behavior-not-implementation/SKILL.md).
 
-Split a stage when it has its own contract, reuse, or useful direct tests. Keep
-a short linear transformation together when splitting would obscure it.
-Prefer native framework configuration and thin domain adapters over a wrapper
-framework. Comments explain choices, sources, units, conventions, and measured
-performance constraints, rather than restating syntax.
+Split stages for distinct contracts, reuse or useful direct tests. Keep short
+linear transformations together where clearer. Use native framework
+configuration and thin domain adapters. Comment choices, sources, units,
+conventions and measured performance constraints.
 
 ## Explain meaningful changes
 
-For each logical change, retain enough information to answer:
+For each logical change, link the diff or before/after implementation,
+supporting source and check result. Give the reason, mark inference or new
+decisions, state changed and invariant behavior, and name remaining gaps.
+Identify exact sources and artifacts where needed. Keep unknown motives
+unknown. Check definitions against scientific evidence and historical motives against
+the record.
 
-- What changed, and where is the actual diff or before/after implementation?
-- Why was it needed: scientific choice, source requirement, observed defect,
-  runtime evidence, framework constraint, performance measurement, or readability?
-- What source supports that reason, and which parts are inference or a new decision?
-- What behavior should change or remain invariant?
-- What check was performed, what happened, and what remains unverified?
-
-Use precise source locations and artifact identities where needed to recover
-the evidence. A passing test does not establish a historical motive or prove
-that a scientific definition is correct. Say when a reason is unknown; do not
-turn a plausible explanation into recorded history.
-
-Keep enduring rationale next to the owning code or configuration, with longer
-decisions in existing repository documentation. For substantial work, use its
-existing change/decision record, or a concise Markdown record in its documentation
-area if none exists. Link each entry to the actual diff, source, and result.
-Git commits can support that record when committing is authorized; this skill
-does not require a commit. Session records own commands, logs, attempts, and
-handoffs. Link evidence instead of copying it into several ledgers.
+Keep lasting rationale with its owning code or configuration, and longer
+decisions in repository documentation. For substantial work, reuse its
+change or decision record or add a concise Markdown record in its documentation
+area. Link each entry to the diff, source and result. Authorized commits can
+supply evidence and remain optional. Keep commands, logs, attempts and handoffs
+in session records and link shared evidence.
 
 ## Verify and hand back
 
-Use focused checks for logical changes and full framework runs at behavior-changing
-milestones. Run relevant real artifacts and inspect numerical outputs and plots;
-retain small independent cases for scientific invariants and demonstrated bugs.
-Do not preserve obsolete expectations after an intentional definition change.
+Run focused checks for each change and full framework runs at
+behavior-changing milestones. Use real artifacts and inspect numbers and
+plots. Keep small independent cases for invariants and demonstrated bugs.
+Revise expectations when a definition changes intentionally.
 
-Compare upstream identities and accounting before accepting downstream agreement.
-Preserve failures and clearly limit claims to the inputs, modes, and scale tested.
-For substantial work, explain the entry point, ordered stages, formula owners,
-framework wiring, checks, extension points, performance, and remaining gaps.
-A concise repository walkthrough is enough unless a separate report was requested.
+Compare upstream identities and accounting before accepting downstream
+agreement. Preserve failures and limit claims to tested inputs, modes and
+scale. For substantial work, walk through the entry point, stages, formula
+owners, framework wiring, checks, extension points, performance and gaps.
+Keep it in the repository unless a separate report was requested.

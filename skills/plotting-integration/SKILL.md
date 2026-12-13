@@ -5,33 +5,30 @@ description: Adapt an existing scientific plotting or report pipeline to emit ev
 
 # Plotting integration
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/plotting-integration.md`, then the project's `.agents/prefs/plotting-integration.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/plotting-integration.md`, then `.agents/prefs/plotting-integration.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Read [plot evidence](references/plot-evidence.md). Inspect the actual plotting
-entry point, scientific definition owners, saving/composition path and imported
-library revision. Preserve the user's plotting library and conventions.
+Read [plot evidence](references/plot-evidence.md). Find the plotting entry
+point, scientific definition owners, save and composition path, and imported
+library revision. Keep the project's library and conventions.
 
-1. Identify existing figure checks, numerical evidence, figure/page inventories
-   and provenance. Name missing capabilities before proposing adapters.
-2. Establish the comparison's scientific contract: quantities, units, bin edges,
-   normalization, ratios and uncertainties. Do not change these to fit an API.
-3. Add evidence emission beside the code that saves figures, typesets numbers
-   and places panels. Derive inventories from the composition loop, not a second
-   guessed layout. Bind evidence to exact artifacts and input identities.
-4. Reuse supported analyb formats or supply equivalent explicit evidence when a
-   schema is unsuitable. Never call a missing check passed or irrelevant merely
-   because the custom renderer cannot emit a manifest.
-5. Test a small successful example and deliberate missing, changed and stale
-   evidence. Verify rendered numbers against an independent calculation; checking
-   printed text presence alone is not numerical validation.
-6. Hand back the changed entry points, evidence files, checks performed and
-   remaining reading tasks. Visual review judges readability of actual final
-   pages; geometry checks and contact sheets do not replace it.
+1. Inventory existing figure checks, numerical evidence, figure and page
+   inventories, and provenance. Name the gaps before proposing adapters.
+2. Record quantities, units, bin edges, normalization, ratios and
+   uncertainties. Preserve them across API changes.
+3. Emit evidence where the pipeline saves figures, typesets numbers and places
+   panels. Derive inventories from the composition loop. Bind each record to
+   the exact artifact and inputs.
+4. Use supported analyb formats or equivalent explicit evidence. Keep missing
+   checks open even when a renderer cannot emit a manifest.
+5. Test one small working case and deliberate cases of missing, changed and
+   stale evidence. Compare rendered numbers with an independent calculation.
+6. Report changed entry points, evidence, checks and remaining reading tasks.
+   Assess readability on actual final pages. Geometry checks and contact sheets
+   cover different tasks.
 
-Keep reusable renderer capabilities in their library and analysis-specific
-formulas in their analysis owner. Forking analyb is optional, not a prerequisite.
-For figure design (reader tasks, encodings, plotbook composition and statistical
-display conventions) follow [scientific-plotting](../scientific-plotting/SKILL.md).
+Keep reusable renderer capabilities in their library and scientific formulas
+with their analysis owner. An analyb fork is optional. For reader tasks,
+encodings, composition and display conventions, follow
+[scientific-plotting](../scientific-plotting/SKILL.md).

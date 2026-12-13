@@ -10,114 +10,92 @@ metadata:
 
 # Architecture review
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/architecture-review.md`, then the project's `.agents/prefs/architecture-review.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/architecture-review.md`, then `.agents/prefs/architecture-review.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Find refactors that turn shallow modules into deep ones, ranked by evidence.
-This is a read-only pass that ends in a decision record, not in edits.
-
-Use the vocabulary and principles of [codebase-design](../codebase-design/SKILL.md)
-exactly: module, interface, depth, seam, adapter, leverage, locality, the
-deletion test. Do not drift into "component", "service" or "boundary".
-
-The project's own instructions (`AGENTS.md` invariants, the owners named in
-[scientific-coding](../scientific-coding/SKILL.md), earlier decision records)
-give the domain language and the decisions not to re-litigate. A candidate that
-contradicts one is reported only when the friction justifies reopening it, and
-is marked as doing so.
+Run a read-only review and finish with a decision record. Use the terms in
+[codebase-design](../codebase-design/SKILL.md) exactly: module, interface,
+depth, seam, adapter, leverage, locality, deletion test. Keep the project's
+domain language and decisions from `AGENTS.md`, the owners named in
+[scientific-coding](../scientific-coding/SKILL.md) and prior decision records.
+Report a conflicting candidate only when the friction justifies reopening the
+decision, and flag it for that reason.
 
 ## 1. Scope
 
-Decide where to look before looking. Deepening pays off where code keeps
-changing.
-
-- If the user named a direction (a module, a subsystem, a pain point), take it.
-- Otherwise find hot spots in the history:
+- Follow a direction the user names, such as a module, subsystem or pain point.
+- Otherwise prioritize files that change often. Use
   `git log --since=<date> --name-only --format= | sort | uniq -c | sort -rn | head -30`
-  and `git log --oneline` for fix commits. Let the files that keep coming up
-  pull attention first. If changes are scattered, widen the window.
+  and `git log --oneline` for fix commits. Widen the date range if changes are
+  scattered.
 
 ## 2. Mine the failure record
 
-This step comes before the code walk. The failures that already happened tell
-you which modules lack depth.
+Before walking the code, table failures from fix commits and their messages,
+session records and handoffs, reviews and council findings, issues, plots and
+numerical results. Use columns for failure, source, module(s), class and who
+found it. A bug found in external review rather than by a test points to a gap
+at the interface.
 
-- Gather: fix commits and their messages, session records and handoffs, review
-  and council findings, issue reports, and bugs first seen in a plot or a
-  number. Note who found each one; a bug found by external review and not by a
-  test points at a missing test at the interface.
-- Map each failure to the module where the broken rule should have lived, and
-  classify it, for example: one rule implemented several times with the copies
-  diverging; silent loss instead of an error; state read from two places; a
-  convention (units, flow bins, orientation) left to each caller.
-- Keep a table: failure | source | module(s) | class | found by. Mark a
-  mapping you inferred as inferred. Do not invent history
-  ([fix root causes](../principle-fix-root-causes/SKILL.md)).
-- A class that recurs across failures is the strongest lead. Several copies of
-  one rule is the usual first finding.
+Map failures to the modules that should own the broken rule. Mark inferred
+mappings and use only observed history
+([fix root causes](../principle-fix-root-causes/SKILL.md)). Prioritize recurring
+classes such as diverging copies of a rule, silent loss, two sources of state
+and conventions left to callers (units, flow bins, orientation).
 
 ## 3. Walk the code
 
-Spawn a fresh-context agent to walk the scoped code. Brief it with the
-[codebase-design](../codebase-design/SKILL.md) path, the scope, the failure
-table, and the project's invariants; ask for file:line evidence. If no agent
-tool is available, do the walk yourself after clearing your working notes. Let
-it explore, noting friction:
+Brief a fresh-context agent with the [codebase-design](../codebase-design/SKILL.md)
+path, scope, failure table and project invariants. Ask for file:line evidence.
+If no agent tool is available, clear your working notes and walk the code
+yourself. Look for:
 
-- Where does understanding one concept mean bouncing between many small
-  modules?
-- Where is the interface nearly as complex as the implementation?
-- Where were pure functions extracted for testing while the bugs live in how
-  they are called, so locality is missing?
-- Where do copies of one rule exist, and do they agree? Run them on the same
-  input.
-- Where do tightly coupled modules leak across a seam?
-- Which parts are hard to test through their current interface, or untested?
+- One concept spread across small modules.
+- Interfaces nearly as complex as their implementations.
+- Pure functions extracted for testing while bugs remain at call sites.
+- Duplicated rules. Run the copies on the same input.
+- Coupling across seams, and gaps or difficulty testing through interfaces.
 
-Apply the deletion test to anything that looks shallow.
+Apply the deletion test to each apparently shallow module.
 
 ## 4. Verify before reporting
 
-Every load-bearing claim gets checked, not recalled: open the file:line; count
-copies with a search; run two implementations on the same input to show they
-differ; time a suspected cost with a cheap probe. A measurement is cheaper than
-asking the user which path matters
+Check every load-bearing claim. Open the cited lines, search for copies, run
+implementations on the same input or time a suspected cost with a cheap probe.
+Measure before asking which path matters
 ([prototype, don't ask](../principle-prototype-dont-ask/SKILL.md),
-[explain the number](../principle-explain-the-number/SKILL.md)). Drop or
-downgrade what you cannot verify, and say so.
+[explain the number](../principle-explain-the-number/SKILL.md)). Drop unverified
+claims or report them with reduced confidence. Say what you could not verify.
 
 ## 5. Report candidates
 
-Reply in the conversation. Write a report per
-[report-writing](../report-writing/SKILL.md) only when the user asks or the
-list is long; follow [unslop](../unslop/SKILL.md) either way. Do not propose
-interfaces yet. For each candidate, ranked by failure evidence and leverage:
+Reply in the conversation. Use [report-writing](../report-writing/SKILL.md)
+only if the user asks for a report or the list is long. Apply
+[unslop](../unslop/SKILL.md) either way. Defer interface proposals. Rank
+candidates by failure evidence and leverage. Give each candidate:
 
-- **Files**, with file:line.
-- **Problem**: the friction, tied to the failures in step 2.
-- **Deepening**, in plain words.
-- **Dependency category** (see [deepening](../codebase-design/references/deepening.md)).
-- **Tests that move**: which tests go and which interface-level tests replace
-  them.
-- **Strength**: Strong (verified failures, clear owner), Worth exploring
-  (evidence is partial), or Speculative (a hunch).
+- **Files** with file:line.
+- **Problem** tied to failures in step 2.
+- **Deepening** in plain words.
+- **Dependency category** from [deepening](../codebase-design/references/deepening.md).
+- **Tests that move** and the interface-level tests that replace them.
+- **Strength** as Strong (verified failures, clear owner), Worth exploring
+  (partial evidence) or Speculative (a hunch).
 
-Then two short lists: modules that **look shallow but pass the deletion test**,
-and modules that are **already deep**, so nobody deepens them again. End with
-the top recommendation and why. Then ask which candidates to take forward.
+List apparently shallow modules that pass the deletion test and modules already
+deep in two short lists. Give the top recommendation and its reason, then ask
+which candidates to take forward.
 
 ## 6. Grill the chosen candidates
 
-Run [grilling](../grilling/SKILL.md) on those the user picks: constraints,
-dependencies, the shape of the deepened module, what sits behind the seam, which
-tests survive, which numbers must stay bit-identical. Record the outcome in the
-project's decision record. A candidate rejected for a load-bearing reason goes
-into that record too, so the next review does not suggest it again. For
-alternative interfaces, use
+Use [grilling](../grilling/SKILL.md) for the chosen candidates' constraints,
+dependencies, module shape, what sits behind the seam, which tests survive and
+which numbers must stay bit-identical. Use the project's decision record for
+outcomes, including candidates rejected for load-bearing reasons. Compare
+alternative interfaces with
 [design it twice](../codebase-design/references/design-it-twice.md).
 
-Grilling confirmation is not authorization. Implementation follows the project's
-own process, with the replace-don't-layer testing in
+Confirmation settles the design. Follow the project's own process to authorize
+implementation and replace tests as described in
 [deepening](../codebase-design/references/deepening.md).

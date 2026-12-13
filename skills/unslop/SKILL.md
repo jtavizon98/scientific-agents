@@ -9,78 +9,86 @@ metadata:
 
 # Unslop
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/unslop.md`, then the project's `.agents/prefs/unslop.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/unslop.md`, then `.agents/prefs/unslop.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning, technical precision and calibrated uncertainty, and match the intended tone and the author's voice.
+Scan for these patterns and rewrite. Preserve meaning, technical precision,
+calibrated uncertainty, the intended tone and the author's voice.
 
 ## Patterns to detect and fix
 
-Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
+Rule IDs are stable because other skills cite them. Leave gaps for removed
+rules.
 
 ### Content
 
-3. **Superficial -ing phrases.** "highlighting...", "ensuring...", "reflecting...", "showcasing...", "fostering...". Delete or expand with real sources.
-5. **Vague attributions.** "Experts believe", "Industry reports suggest", "Some critics argue". Name the source or delete.
+3. **Superficial -ing phrases.** Cut phrases such as "highlighting" and "ensuring", or substantiate them with real sources.
+5. **Vague attributions.** Replace "Experts believe" or "Some critics argue" with a named source, or delete the claim.
 
 ### Language
 
-7. **AI vocabulary.** Additionally, crucial, delve, enduring, enhance, fostering, garner, interplay, intricate, landscape (abstract), pivotal, showcase, tapestry (abstract), testament, underscore, vibrant. Replace with plain words.
-8. **Fancy ways to say "is".** "serves as", "stands as", "boasts", "features". Say "is" or "has".
-9. **"Not just X, but Y."** State the point directly instead.
-10. **Rule of three.** Don't force ideas into groups of three. Use the natural number.
-11. **Synonym cycling.** Protagonist, main character, central figure, hero all in one paragraph. Pick one, repeat it.
-12. **False ranges.** "from X to Y" where X and Y aren't on a meaningful scale. List topics directly.
+7. **AI vocabulary.** Use plain words. Watch for additionally, crucial, delve, enduring, enhance, fostering, garner, interplay, intricate, landscape (abstract), pivotal, showcase, tapestry (abstract), testament, underscore and vibrant.
+8. **Fancy ways to say "is".** Replace "serves as", "stands as", "boasts" and "features" with "is" or "has".
+9. **"Not just X, but Y."** State the point directly.
+10. **Rule of three.** Use as many items as the ideas call for.
+11. **Synonym cycling.** Pick one term and keep it. A protagonist needs no rotation through "main character", "central figure" and "hero".
+12. **False ranges.** List topics directly when "from X to Y" has no meaningful scale.
 
 ### Style
 
-13. **Em dash overuse.** Avoid em dashes entirely. Use periods or commas only (no parentheses, no en dashes, no hyphen-as-dash substitutes). If a thought needs separation, end the sentence or use a comma.
-14. **Colon overuse.** Colons are fine before a list or example, not as mid-sentence connectors. "If you're coming from traditional automation: instead of registering event handlers, you describe conditions" adds nothing with the colon. Rewrite to let the point stand on its own without comparison framing. "Describing when the scheduler should fire works best as plain English." Same meaning, no crutch punctuation.
-15. **Boldface overuse.** Don't bold every proper noun or acronym.
-16. **Inline-header lists.** The tell is a bold label and colon that restates the line: "**Performance:** Performance improved...". Convert those to prose. A bold lead-in that ends in a period, names the item, and is followed by genuinely new detail ("**Schema in TypeScript.** Tables live in one file.") is fine, not a tell.
+13. **Em dash overuse.** Use periods or commas in place of em dashes. Avoid en dashes, hyphens and parentheses as substitutes.
+14. **Colon overuse.** Use colons before lists and examples. Rewrite mid-sentence colon joins and drop comparison framing when it adds nothing.
+15. **Boldface overuse.** Reserve bold for what needs emphasis.
+16. **Inline-header lists.** Turn redundant labels like "**Performance:** Performance improved..." into prose. A bold lead-in ending with a period works when the rest adds information, as in "**Schema in TypeScript.** Tables live in one file."
 17. **Title case headings.** Use sentence case.
-18. **Decorative emojis.** Remove from headings and bullets.
+18. **Decorative emojis.** Remove them from headings and bullets.
 19. **Curly quotes.** Use straight quotes.
 
 ### Communication artifacts
 
-20. **Chatbot phrases.** "I hope this helps!", "Let me know if...", "Of course!", "Certainly!", "Found the smoking gun!" Remove.
-22. **Sycophantic tone.** "Great question! You're absolutely right!" Respond directly.
+20. **Chatbot phrases.** Cut "I hope this helps!", "Let me know if...", "Of course!", "Certainly!" and "Found the smoking gun!"
+22. **Sycophantic tone.** Answer directly. Cut "Great question!" and "You're absolutely right!"
 
 ### Filler
 
-23. **Filler phrases.** "In order to" becomes "To". "Due to the fact that" becomes "Because". Delete "It is important to note that".
-24. **Excessive hedging.** "could potentially possibly be argued that it might" becomes "may".
-25. **Generic conclusions.** "The future looks bright." State specific plans or facts.
+23. **Filler phrases.** Use "to" for "in order to" and "because" for "due to the fact that". Cut "it is important to note that".
+24. **Excessive hedging.** Reduce stacks such as "could potentially possibly be argued that it might" to "may".
+25. **Generic conclusions.** Close with specific plans or facts when there are any.
 
 ### Jargon
 
-26. **Abstract metaphor nouns.** Substrate (base), wedge, wedge in (add), vector (way, method), locus, vantage, nexus, primitive as a noun, harness as a metaphor, surface as in "API surface", bedrock, scaffolding as a metaphor, modality, paradigm, gold-plating (more than the job needs), ratchet as a metaphor (the mechanism's real name, or a limit that only tightens), evacuate for moving code (move out), endgame (the last phase), north star, flywheel. These read as technical but usually have a plainer concrete word. Pick the concrete word.
+26. **Abstract metaphor nouns.** Replace terms such as substrate (base), wedge or wedge in (add), vector (method), locus, vantage, nexus, primitive, harness, API surface, bedrock, scaffolding, modality, paradigm, gold-plating, ratchet, endgame, north star and flywheel with concrete words. Use the actual mechanism name for "ratchet" and "move out" for "evacuate" when moving code.
 
 ### Plain speech
 
-27. **Say what it does, not how it feels.** "the database stays close at hand", "SQL you can read", "types that follow your schema" name a feeling. The fix names the mechanism or a number: "`.toSQL()` returns the exact string sent to the database", "a column rename fails the build". Ask what the sentence tells the reader to do or know, then write that. If you can't restate it as a concrete instruction, fact, or number, cut it. One more check: if the sentence could appear unchanged in another project's docs, it says nothing about this one. Cut it.
-28. **Shorten or split dense sentences.** If the reader has to backtrack to parse a sentence, break it in two or drop clauses. One idea per sentence.
-29. **Active voice.** Prefer it. Catch "is/are/was/were + past participle" and name the actor: "queries are validated" becomes "the compiler validates queries", "the file is parsed by the loader" becomes "the loader parses the file". Passive is fine only when the actor is unknown or genuinely doesn't matter.
-30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast" or the number, and "significantly improves" becomes the measured delta. An adverb propping up a weak verb means the verb is wrong.
-31. **Prefer the plain word.** "utilize" and "leverage" become "use", "facilitate" becomes "help", "numerous" becomes "many", "in the event that" becomes "if". The fancier synonym is rarely clearer.
-32. **Mannered prose.** Metaphor or flourish where a literal phrase exists: aphorisms ("wire it or delete it"), rhetorical fragments for effect, personified code ("the plan holds it"), figurative verbs ("rides along", "stands on"), stock framing phrases. "A dial worth turning" becomes "a parameter worth varying". Say what you mean. Rule 26 covers the metaphor nouns.
-33. **Over-compression.** Dropped articles, verbless fragments, symbol-speak, and abbreviations that make the reader decode instead of read. "Parser rejects bad date → exit 2, no write" becomes "The parser rejects a bad date, exits with code 2, and writes nothing." Write whole sentences with their articles and verbs, and spell out arrows and abbreviations.
+27. **Say what it does, not how it feels.** Replace "SQL you can read" or "types that follow your schema" with facts such as "`.toSQL()` returns the exact string sent to the database" or "a column rename fails the build". Cut sentences that convey no concrete instruction, fact or number, including generic claims that fit any project unchanged.
+28. **Shorten or split dense sentences.** Keep one idea per sentence. Cut clauses or split sentences that force rereading.
+29. **Active voice.** Name the actor when known and relevant. Write "the loader parses the file" for "the file is parsed by the loader".
+30. **Cut adverbs or strengthen the verb.** Give the measured time for "runs quickly" or the measured change for "significantly improves" when available.
+31. **Prefer the plain word.** Write "use" for "utilize" or "leverage", "help" for "facilitate", "many" for "numerous" and "if" for "in the event that".
+32. **Mannered prose.** Replace aphorisms, rhetorical fragments, personified code and stock framing with literal wording. Write "a parameter worth varying" for "a dial worth turning". Rule 26 covers metaphor nouns.
+33. **Over-compression.** Use whole sentences with articles and verbs. Spell out arrows and unclear abbreviations. Write "The parser rejects a bad date, exits with code 2, and writes nothing" for "Parser rejects bad date → exit 2, no write".
 
 ## Scientific and technical writing
 
-These additions adapt the rules above to research work. Where they conflict, they win.
+These rules take precedence over the patterns above.
 
-- **Keep the evidence's uncertainty.** Rule 24 removes hedging that only softens a sentence. A qualifier that comes from the evidence (a fit range, a limited sample, an unvalidated mode) stays, stated as the limit it is.
-- **Keep defined vocabulary.** Rule 26 targets words used as decoration. A term that names a defined thing in the field or project, such as a harness, a surface in geometry, or a scale factor, keeps its meaning and stays. Use each term with one meaning throughout.
-- **Keep notation.** Mathematical notation, units, code, quotations, source titles and cited terminology stay exact. Parentheses are fine for units, symbols, citations and short asides that a full stop would break; rule 13 applies to dashes.
-- **Name the number.** Replace an adverb or adjective that hides a measurement with the measurement, its uncertainty and where it comes from. If the number is unknown, say that.
-- **Separate what was observed from what is inferred or proposed.** Say which is which when it matters to the reader.
-- **First person is allowed** when it states a judgment or an action the author took.
-- **Follow the active formatting contract** (journal style, report template, harness rules) when it differs from these rules, including heading style.
+- **Keep uncertainty from the evidence.** Name limitations such as a fit
+  range, a small sample or an unvalidated mode. Rule 24 removes filler hedges.
+- **Keep defined vocabulary.** Use terms such as harness, a surface in
+  geometry or scale factor for their defined meaning, and use each consistently.
+- **Keep notation exact.** Preserve mathematical notation, units, code,
+  quotations, source titles and cited terminology. Parentheses are fine for
+  units, symbols, citations and short asides. Rule 13 governs dashes.
+- **Name the number.** Give the measurement, uncertainty and provenance in
+  place of vague modifiers. Say when the number is unknown.
+- **Label observations, inferences and proposals** when the distinction matters.
+- **Use first person** for the author's own judgments or actions.
+- **Follow the active formatting contract**, including journal, template or
+  harness rules that override heading style or other rules here.
 
 ## Final check
 
-Ask what still makes the draft look machine-generated, and fix it. If the last sentence adds nothing, delete it.
+Fix remaining machine-generated patterns. Cut the last sentence if it adds
+nothing.

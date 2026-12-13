@@ -9,16 +9,23 @@ metadata:
 
 # Fix root causes
 
-Fix the fault, not the place where it surfaced. The symptom is where a wrong state became visible: a yield that disagrees, a crash in a later stage, a histogram with an empty bin. The root cause is the first place the processing did something it should not, or failed to handle a state it should handle.
+Find the first incorrect decision or unhandled valid state. A downstream
+crash, empty bin or mismatched yield shows where the fault became visible.
+Patching the symptom hides evidence and can undermine later comparisons.
 
-**Why:** A symptom fix hides the evidence and leaves the fault free to surface elsewhere. A correction factor that makes two numbers agree without a named cause also makes every later comparison less trustworthy.
+- Reproduce the failure yourself on the smallest sample, run or event that
+  shows it. Job submission and other gated actions keep their gates.
+- Ask "why" at each stage until you identify the original decision in code or
+  configuration. When stuck, instrument the actual values, configuration
+  and error.
+- Check whether the triggering state is valid. Handle a valid state where
+  processing broke. Trace an invalid state to where it was created. Watch for
+  clamping, swallowed errors, dropped events and silent defaults.
+- If only reruns fail, inspect caches, intermediate files, locks and stale
+  outputs selected by a glob.
+- Fix every stage, sample or configuration with the same fault.
+- If evidence was hard to find, propose an early signal such as a cutflow
+  line, assertion or logged count.
 
-- **Reproduce first,** yourself, on the smallest input that shows it: one sample, one run, one event when you can find it. Job submission and other gated actions keep their gates.
-- **Ask "why" at each step** until the answer is a wrong decision in the code or configuration, not a consequence of an earlier one.
-- **Instrument when stuck.** Read the actual value at each stage, the actual configuration that ran and the actual error. Do not guess.
-- **Ask whether the triggering state is legitimate.** If an event, object or file may legitimately be in that state, the code that broke on it is the cause. If it should never exist, a guard where it broke hides the bug: find what produced it. Clamped values, swallowed errors, dropped events and silent defaults are the usual hiding places.
-- **Suspect stored state** when something fails only on a rerun: caches, intermediate files, lock files, an old output picked up by a glob.
-- **Fix the pattern, not the instance.** Find every stage, sample or configuration with the same fault and fix them all.
-- **Leave a signal.** If the deciding fact took a deep dig to find, propose the cheap check that would have shown it at once, such as a cutflow line, an assertion or a logged count.
-
-If two fixes on the same assumption fail, stop and [attack the premise](../principle-attack-the-premise/SKILL.md).
+If two fixes on the same assumption fail, stop and
+[attack the premise](../principle-attack-the-premise/SKILL.md).

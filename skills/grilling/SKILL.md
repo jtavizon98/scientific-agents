@@ -9,77 +9,59 @@ metadata:
 
 # Grilling
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/grilling.md`, then the project's `.agents/prefs/grilling.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/grilling.md`, then `.agents/prefs/grilling.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Run a read-only alignment pass before implementation. Confirmation of the
-result means the plan is understood; it does not authorize a push, publication,
-remote operation, destructive action, credential change, or other
-consequential step.
+Run this read-only pass before implementation. Plan confirmation establishes
+agreement. Consequential actions, including pushes, publication, remote
+operations, deletion and credential changes, need their own authorization.
 
 ## Establish the decision tree
 
-1. Read the relevant repository instructions, owning documentation, current
-   state, and existing implementation before asking questions.
-2. Separate facts the environment can answer from decisions the user owns.
-   Investigate facts directly or delegate bounded read-only exploration to a
-   subagent with a fresh context; never ask the user to retrieve information
-   available to the agent. If a cheap run can show the answer to a fork, run it
-   instead of asking ([prototype, don't ask](../principle-prototype-dont-ask/SKILL.md)).
-3. Map decisions by dependency. A decision enters the current frontier only
-   when its prerequisites are settled.
-4. Keep only choices that materially affect scope, behavior, architecture,
-   interfaces, risk, evidence, validation, rollout, or recovery. Resolve normal
-   implementation details using established project conventions. Grilling is
-   for plans whose gate applies; a scientific choice met during ordinary work
-   follows [decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report).
+1. Read relevant instructions, owning documentation, current state and
+   implementation.
+2. Investigate facts yourself or delegate bounded read-only exploration in a
+   fresh context. Reserve questions for decisions the user owns. Run cheap
+   probes that can settle a choice ([prototype, don't ask](../principle-prototype-dont-ask/SKILL.md)).
+3. Map dependencies. Ask about a decision once its prerequisites are settled.
+4. Keep choices that materially affect scope, behavior, architecture,
+   interfaces, risk, evidence, validation, rollout or recovery. Use project
+   conventions for routine details. In ordinary work, handle scientific
+   choices through [decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report).
 
 ## Work the frontier
 
-Ask the whole current frontier in one round, then wait. Use the harness's
-structured question tool when it has one: give each question real alternatives,
-put the recommended answer first and state its consequence. When questions
-travel through a text relay, such as a phone thread, number them instead and
-word each one so "yes" accepts the recommendation. Allow a free-form answer
-when the alternatives are not genuinely closed. A question that depends on an
-unsettled answer belongs to a later round.
+Ask all currently answerable questions in one round, then wait. When the
+harness has a structured question tool, use it. Give real alternatives,
+lead with the recommendation and state its consequence. Over text relay,
+number questions and make "yes" accept the recommendation. Allow free text
+when the options are open-ended.
 
-After each response, update the tree, reconcile contradictions with earlier
-answers, and ask the next frontier. Do not repeat settled questions unless new
-evidence invalidates their premise.
-
-Do not manufacture ambiguity. If inspection shows that the user has already
-specified every material decision, skip directly to the decision record.
+After each reply, reconcile contradictions, update dependencies and ask the
+next set. Reopen settled choices only when evidence invalidates their premise.
+If the user already specified all material decisions, go straight to the record.
 
 ## Confirm the decision record
 
-When the frontier is empty, present one concise record containing:
+Once decisions are settled, present one concise record with:
 
-- settled decisions;
-- scope and explicit non-goals;
+- decisions, scope and explicit non-goals;
 - assumptions and supporting evidence;
-- affected owners, repositories, interfaces, or artifacts;
-- implementation sequence;
-- verification and acceptance criteria;
+- affected owners, repositories, interfaces or artifacts;
+- implementation sequence, verification and acceptance criteria;
 - rollout and recovery where applicable;
 - unresolved blockers.
 
-Ask the user to confirm or correct that record. Do not begin implementation
-until they confirm it. If they correct it, reopen the affected branches and
-continue the interview.
-
-Plan confirmation does not replace a repository's authorization workflow,
-independent review, source verification, physics or numerical validation, or
-human domain approval.
+Ask the user to confirm or correct the record. Start implementation only
+after confirmation. Reopen affected decisions on correction. Follow the
+repository's authorization, independent review, source verification, physics
+or numerical validation, and human domain approval requirements.
 
 ## Carry the contract into the artifact
 
 Before implementation and at substantial handbacks, check the planned or
-produced artifact against the confirmed audience, intended use, reference
-artifacts and prior contracts, exclusions, and concrete acceptance examples.
-Retrieve any relevant earlier standard before improvising a replacement. If a
-material requirement is missing or conflicts with the result, resolve that gap
-with the owner; do not treat a nearby deliverable as completion. This check does
-not add a questioning pass to genuinely routine work.
+produced artifact against the agreed audience, use, references, prior contracts,
+exclusions and concrete acceptance examples. Retrieve earlier standards before drafting
+replacements. Resolve missing or conflicting requirements with the owner and
+complete the agreed deliverable. This check adds no interview to routine work.

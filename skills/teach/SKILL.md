@@ -10,23 +10,39 @@ metadata:
 
 # Teach
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/teach.md`, then the project's `.agents/prefs/teach.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/teach.md`, then `.agents/prefs/teach.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Explain what a thing is, how it works and why it is built that way, in one plain account at the person's pace. The goal is that they understand it. Change nothing.
+Explain what it is, how it works and why it was built that way, at the user's
+pace. Change nothing.
 
-1. **Pick what they should leave understanding.** Choose a few points from why they ask (about to change it, review it, debug it, present it, write about it) and what they already know, both read from the conversation. Skip what they plainly know. Put the depth where the question is.
-2. **Find out how it works before explaining.** Read the code, configuration or document yourself. For a subsystem across many files, delegate read-only exploration of two to four slices and combine the findings. Read what actually ran (the release, the configuration, the log), not only what the documentation says.
-3. **Find out why only as far as the question needs.** Reasons come from sources: the commit, the merge request, the recommendation page, the paper, the decision record. Use [source-discovery](../source-discovery/SKILL.md), including its signed-in browser route for sources behind a login. Say how sure you are and why: a hedge is a finding, not style. "The commit message says X" and "this looks like X" are different claims.
-4. **Start with a plain definition.** Name the thing and say what it is in general terms, with its common name if it has one. Then tie it to the case at hand ("here it decides which jets count as b-tagged") and build up: the problem it solves, how it works, the edge cases. Walk through what happens to one event, one file or one call when that makes it land. A list of functions and constants is reference, not teaching.
-5. **Give the smallest complete answer first,** a sentence or two, then stop. Add layers when they ask. Never a wall of text.
-6. **Build pictures up.** For three or more moving parts, draw a short series where each diagram redraws the last and adds one part, so the reader watches the system assemble. For a physics quantity, write the equation and name each term before the code that computes it. A single simple point needs no figure.
-7. **Keep it a conversation.** No quizzes, no "pause here", no announcing that a part is important or hard. When you would pause, stop and let them respond. Without a live reader, deliver it cleanly and end with the threads worth following.
+1. Pick a few things the user should understand, based on their purpose and
+   what they already know. Put the depth where the question is.
+2. Read the code, configuration or document. For a subsystem spanning many
+   files, delegate two to four read-only slices and combine the findings.
+   Check the actual release, configuration and logs.
+3. Trace reasons as far as the question needs, using commits, merge requests,
+   recommendations, papers or decision records. Follow
+   [source-discovery](../source-discovery/SKILL.md), including its route for
+   sources behind sign-in.
+   Distinguish documented reasons from inference and state your confidence.
+4. Define the thing plainly, using its common name. Show its role here
+   (e.g. deciding which jets count as b-tagged), then the problem, mechanism
+   and edge cases. Walk through one event, file or call when it helps.
+5. Give the smallest complete answer in a sentence or two. Add depth as the
+   user asks.
+6. For three or more moving parts, build a short series of diagrams, adding one
+   part each time. For a physics quantity, give the equation and define its
+   terms before showing the implementation. Skip figures for simple points.
+7. Keep it conversational. Skip quizzes, staged pauses and announcements about
+   importance or difficulty. Stop at a natural pause. Without a live reader,
+   end with the threads worth following.
 
-For a code walkthrough kept in the project's notes or documentation, use these sections and drop the ones that do not apply: overview, key concepts, how it works, where things live, gotchas.
+For a saved code walkthrough, use the applicable sections from overview, key
+concepts, how it works, where things live and gotchas.
 
-Write through [unslop](../unslop/SKILL.md). Give each concept one name and keep it. State the mechanism, not a metaphor for it.
+Apply [unslop](../unslop/SKILL.md). Use one name per concept and describe the
+mechanism directly.
 
-**Reply:** the explanation itself, not a report about it.
+**Reply** with the explanation itself.

@@ -9,16 +9,20 @@ metadata:
 
 # Build the lever
 
-When the work is not trivial, build the tool that does it instead of doing it by hand.
+Script any edit, migration, comparison or check beyond a couple of obvious
+edits. Even a one-off warrants a script if it makes the result checkable.
+Build the smallest tool a reviewer can read and rerun.
 
-A script does the work the same way every time and reruns for free. It is one artifact a reviewer can read and rerun to check the work; a number read off a plot by eye can only be rechecked by reading it again. A deterministic script turns "trust me" into "run this", which is what reproducibility asks for.
+- Do the first unit by hand to learn the steps. Verify the script against that
+  result and make it safe to rerun.
+- Match the tool to the work. Use a script for edits across files, a generator
+  for repetitive configuration, a query or table dump for comparisons, or a
+  rerunnable check for verification.
+- Prefer one script covering all units over delegates applying steps by hand.
+  When delegates need the same recipe, write the steps, verification and
+  write-scope limits once outside their write scope.
+- For a result that outlives the session, commit the script beside it and name
+  it in `RESULT.md`.
 
-Skip it only when the task is a couple of obvious edits you can see at a glance.
-
-- Do the first unit by hand to learn the recipe, then write the script. Prove it by rerunning it on that unit and comparing with your hand-done result. Make it safe to rerun.
-- A script for edits across files, a generator for repetitive configuration, a query or table dump for a comparison, a rerunnable check for verification.
-- A script that covers every unit in one pass beats fanning the work out to delegates who apply it by hand.
-- When delegates must share a recipe, write it down once (recipe, verification and what not to touch) outside their write scope.
-- Commit the script beside the result when the result outlives the session, and name it in `RESULT.md`.
-
-The bar is triviality, not repetition: a one-off earns a script when the script is what makes the result checkable. Build the smallest script that does or proves the job, never a framework. For proving the produced output, see [prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md).
+Verify what the script produced with
+[prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md).

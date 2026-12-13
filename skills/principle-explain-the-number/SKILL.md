@@ -9,13 +9,24 @@ metadata:
 
 # Explain the number
 
-- **Write the decision before you run.** Name the result that would change a decision, and the noise floor. If the run-to-run or statistical spread is larger than the effect, stop and get more events or runs.
-- **Ask "why not double?"** Name what bounds the number: the acceptance, a trigger or selection requirement, a weight, a core, the disk, the queue. Get it from the cutflow, a profile or the job's own counters, then map it to the code. A guess from reading the config is not a limiter. If you cannot say why the number is not twice as large or small, you do not know what you measured.
-- **Rule out that it measured something else.** The usual suspects are the wrong sample or period, missing or doubled weights, a different normalization, different binning or range, mixed units, a stage that was skipped or served from cache, a job that failed partway, and a piece too small to matter end to end.
-- **Keep the evidence with the number.** Put the sample, the weights used, the event count, the spread and the limiter next to the number in the notes, the table or the plot metadata.
+1. Before measuring, name the result that would change the decision and the
+   noise floor. If statistical or run-to-run spread exceeds the effect, get
+   more events or runs before continuing.
+2. Ask why the result could not be twice as large or half as large. Identify
+   the bound (acceptance, trigger, selection, weight, core, disk or queue) from
+   a cutflow, profile or job counters. Trace it to the code.
+3. Check what actually ran. Rule out wrong samples or periods, dropped or
+   doubled weights, different normalization, binning or range, mixed units,
+   cached or skipped stages, partial failures and effects too small to matter
+   end to end.
+4. Record the sample, weights, event count, spread and bound with the number in
+   notes, a table or plot metadata.
 
-A ratio between two processings of the same events should be near one for a stated reason. If it is not, find the stage where the two first differ before explaining the physics. When a mismatch persists through a stage-by-stage chain, the stage where it appears first owns it.
+For two processings of the same events, state why their ratio should be close
+to one. If it differs, find the first stage where the results diverge before
+interpreting the physics. That stage owns a discrepancy that persists
+downstream.
 
-You skipped this when a run started without the result that would change a decision, or when a number has no count, no spread and no named limiter.
-
-Distinct from [Prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md), which checks that an output is real. For the code behind a number, see [scientific-coding](../scientific-coding/SKILL.md).
+Use [Prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md)
+to verify the output itself, and [scientific-coding](../scientific-coding/SKILL.md)
+for the code behind the measurement.

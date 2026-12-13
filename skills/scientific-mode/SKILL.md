@@ -9,102 +9,80 @@ metadata:
 
 # Scientific mode
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/scientific-mode.md`, then the project's `.agents/prefs/scientific-mode.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
-
-Sibling skills live at `../<name>/SKILL.md` from this file. Put this file's
-path in every delegate brief so the delegate reads it too.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/scientific-mode.md`, then `.agents/prefs/scientific-mode.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
 ## Start
 
-1. In your first message, state in your own words the goal, the question the
-   work answers and the smallest deliverable that meets it. Do not wait for
-   confirmation. If the evidence rules out what was asked, show the evidence
-   and stop. Restate the goal in every delegate brief and in the final reply
-   (see [The reply](#the-reply)).
-2. Pick a playbook below. Open a todo list whose first items are its steps,
-   copied word for word. A step you skip stays in the list as
-   `skip: <reason>`. If no playbook fits, write a short one in the same form in
-   the session `STATE.md` and follow it.
-3. Before changing a workflow or policy, the design of an analysis, several
-   repositories at once, or a substantial report, run
-   [grilling](../grilling/SKILL.md) and get its decision record confirmed.
-   Routine and local work needs no such pass.
-4. Decide, record, report: proceed on reversible work and on defensible
-   scientific defaults, record each default, and keep dependent results
-   awaiting review. Gated actions keep their gates. See
-   [consequential actions](../session-coordination/references/consequential-actions.md).
+1. Open with the goal in your own words, the question and the smallest
+   useful deliverable. Proceed without waiting. If evidence rules out the
+   request, show why and stop. Restate the goal in [the reply](#the-reply).
+2. Start the todo list with the chosen playbook's steps verbatim. Keep
+   skipped steps as `skip: <reason>`. If none fits, write and follow a
+   short playbook in the session's `STATE.md`.
+3. Before changing workflows, policy, analysis design, multiple repositories
+   or a substantial report, get a confirmed [grilling](../grilling/SKILL.md)
+   decision record. Routine local work needs none.
+4. Proceed on reversible work and defensible scientific defaults. Record
+   defaults, keep dependent results pending review and respect
+   [approval gates](../session-coordination/references/consequential-actions.md).
+5. Include the goal and this file's path in each delegate brief. Have the
+   delegate read it. Resolve sibling links from this file.
 
 ## Playbooks
 
-- **Study and comparison** ([playbook](playbooks/study-and-comparison.md)): a
-  new study, validation or reproduction; comparing processings, versions or a
-  reference result.
-- **Discrepancy hunt** ([playbook](playbooks/discrepancy-hunt.md)): two
-  results that should agree do not, and the cause must be found.
-- **Figures and reports** ([playbook](playbooks/figures-and-reports.md)):
-  designing or revising figures, a plotbook or a report, including a round of
-  feedback.
-- **Talks and posters** ([playbook](playbooks/talks-and-posters.md)): a talk,
-  re-cut, paper presentation, group-meeting update or poster.
-- **Pickup, pause and cleanup** ([playbook](playbooks/pickup-pause-cleanup.md)):
-  resuming another session's work, stopping work so it can resume cleanly, and
-  closing out a study.
+- [Study and comparison](playbooks/study-and-comparison.md) for studies,
+  validation, reproduction or version comparisons.
+- [Discrepancy hunt](playbooks/discrepancy-hunt.md) when results should agree.
+- [Figures and reports](playbooks/figures-and-reports.md) for design,
+  revision and feedback on figures, plotbooks and reports.
+- [Talks and posters](playbooks/talks-and-posters.md) for presentations,
+  recuts, group updates and posters.
+- [Pickup, pause and cleanup](playbooks/pickup-pause-cleanup.md) to resume,
+  pause or close a study.
 
-Long jobs go straight to [long-job-continuation](../long-job-continuation/SKILL.md);
-work that must continue while the user is away goes to
-[unblocker](../unblocker/SKILL.md).
+Go straight to [long-job-continuation](../long-job-continuation/SKILL.md)
+for long jobs and [unblocker](../unblocker/SKILL.md) for unattended work.
 
 ## Routing
 
-| When a step needs | Use |
+| Task | Skill |
 | --- | --- |
-| Understanding code, a method or a result | [teach](../teach/SKILL.md) |
-| Independent review of a scientific conclusion | [council](../council/SKILL.md) |
-| Sources, papers, protected pages | [source-discovery](../source-discovery/SKILL.md), [source-library](../source-library/SKILL.md) |
-| Scientific code or a rewrite | [scientific-coding](../scientific-coding/SKILL.md) |
-| A module's interface, a rule duplicated across modules, where a seam goes | [codebase-design](../codebase-design/SKILL.md) |
-| An architecture review of a codebase (when the user asks) | [architecture-review](../architecture-review/SKILL.md) |
-| Figures and plotbooks | [scientific-plotting](../scientific-plotting/SKILL.md), [plotting-integration](../plotting-integration/SKILL.md) |
-| A report or rendered PDF | [report-writing](../report-writing/SKILL.md), [render-review](../render-review/SKILL.md) |
-| Slides, a rehearsal pack, a poster | [presentations](../presentations/SKILL.md) |
-| Delegation, handoff, push, delivery, deletion | [session-coordination](../session-coordination/SKILL.md) |
-| Leftover worktrees and builds, close-out | [workspace-lifecycle](../workspace-lifecycle/SKILL.md) |
-| Any prose, including your reply | [unslop](../unslop/SKILL.md) |
-| A task that taught something | [reflect](../reflect/SKILL.md) |
-| The same correction a second time | [correct](../correct/SKILL.md) |
+| Understand code, methods or results | [teach](../teach/SKILL.md) |
+| Independently review scientific conclusions | [council](../council/SKILL.md) |
+| Find and cite sources, including protected pages | [source-discovery](../source-discovery/SKILL.md), [source-library](../source-library/SKILL.md) |
+| Write or rewrite scientific code | [scientific-coding](../scientific-coding/SKILL.md) |
+| Design interfaces, place seams or consolidate rules | [codebase-design](../codebase-design/SKILL.md) |
+| Review architecture on request | [architecture-review](../architecture-review/SKILL.md) |
+| Make figures and plotbooks | [scientific-plotting](../scientific-plotting/SKILL.md), [plotting-integration](../plotting-integration/SKILL.md) |
+| Write reports or check rendered PDFs | [report-writing](../report-writing/SKILL.md), [render-review](../render-review/SKILL.md) |
+| Prepare slides, rehearsal packs or posters | [presentations](../presentations/SKILL.md) |
+| Delegate, hand off, push, deliver or delete | [session-coordination](../session-coordination/SKILL.md) |
+| Review leftover worktrees and builds, close a study | [workspace-lifecycle](../workspace-lifecycle/SKILL.md) |
+| Edit prose, including replies | [unslop](../unslop/SKILL.md) |
+| Capture a lesson | [reflect](../reflect/SKILL.md) |
+| Address a repeated correction | [correct](../correct/SKILL.md) |
 
 ## Principles
 
-Read the principle's skill in full before you apply it, and name it in your
-reply with the choice it changed.
+Read each applicable principle in full. Name it and the choice it changed
+in your reply.
 
-- [Explain the number](../principle-explain-the-number/SKILL.md): before you
-  measure, and before you trust, report or act on a measured value.
-- [Attack the premise](../principle-attack-the-premise/SKILL.md): when two
-  fixes have failed the same check.
-- [Fix root causes](../principle-fix-root-causes/SKILL.md): when debugging
-  or chasing a discrepancy.
-- [Build the lever](../principle-build-the-lever/SKILL.md): before doing or
-  checking non-trivial work by hand.
-- [Prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md):
-  before you call anything done.
-- [Prototype, don't ask](../principle-prototype-dont-ask/SKILL.md): before
-  you ask the user a question a cheap run could answer.
-- [Test behavior, not implementation](../principle-test-behavior-not-implementation/SKILL.md):
-  when you write, change or keep a test.
-- [Model the domain](../principle-model-the-domain/SKILL.md): when stateful
-  logic branches a lot or repeats an assumption about the shape of the data.
+- [Explain the number](../principle-explain-the-number/SKILL.md) before measuring, trusting, reporting or acting on a value.
+- [Attack the premise](../principle-attack-the-premise/SKILL.md) after two fixes fail the same check.
+- [Fix root causes](../principle-fix-root-causes/SKILL.md) when debugging or tracing discrepancies.
+- [Build the lever](../principle-build-the-lever/SKILL.md) before non-trivial manual work or checks.
+- [Prove it on the real artifact](../principle-prove-it-on-the-real-artifact/SKILL.md) before claiming completion.
+- [Prototype, don't ask](../principle-prototype-dont-ask/SKILL.md) when a cheap run could answer a question.
+- [Test behavior, not implementation](../principle-test-behavior-not-implementation/SKILL.md) when writing, changing or keeping tests.
+- [Model the domain](../principle-model-the-domain/SKILL.md) when stateful logic branches heavily or repeats data assumptions.
 
 ## The reply
 
-- Open with the goal, then what changed for the reader of the result.
-- Give each claim its evidence or its label in the same sentence: measured,
-  inferred or guessed. Never hand the user a check you could run.
-- List the agent defaults taken and everything waiting on the user, each
-  decidable from the reply alone.
-- After work the user did not follow, reply with [ketchup](../ketchup/SKILL.md);
-  its opening takes the place of the goal line above.
-- Link only artifacts you produced or read in this session.
+Open with the goal and what changed for the reader. If the user missed the
+work, use [ketchup](../ketchup/SKILL.md) instead of the usual opening.
+Give evidence or label each claim as measured, inferred or guessed in the
+same sentence. State defaults and pending decisions with enough context to
+decide. Run every check you can. Link only artifacts you read or produced
+this session.

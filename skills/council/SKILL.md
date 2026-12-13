@@ -9,53 +9,77 @@ metadata:
 
 # Council
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/council.md`, then the project's `.agents/prefs/council.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
-
-Bring in one reviewer per model provider, so that a blind spot shared by one model family does not pass review unseen.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/council.md`, then `.agents/prefs/council.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
 ## Before the review
 
-Fix what you already know is wrong and run the checks that apply (tests, the render gate, the source check). Give the council the updated work. Do not hold known fixes back until reviews return. If the user wants to discard the work and explore alternatives, skip fixes to what will be replaced.
+Fix known defects and run applicable tests, render gates and source checks
+before sharing the updated work. Skip fixes to material the user wants to
+discard in favor of alternatives.
 
 ## Members
 
-Use the members and efforts the settings name. Without them, use the strongest model of each provider you can reach at high reasoning effort or above, and name the choice in the record. Use the harness's subagents for its own models. For another provider, use a native tool that starts another harness's agent when the harness has one, otherwise the route the settings name (such as a shell command). A fresh session of the author's own model family counts as a member; the author's session does not. If a provider or a named member cannot be reached, say so in the result. Never fill the seat with another model.
+Use the members and efforts in settings. By default, choose the strongest
+model from each reachable provider at high reasoning effort or above and
+record the choices. Use native subagents for the harness's models. For other
+providers, prefer a native cross-harness tool and fall back to the configured
+route. Use a fresh session even for the author's model family. Report
+unreachable providers or named models and leave their seats empty.
 
 ## The brief
 
-Give every member the same self-contained brief: the question the work answers, the artifact or diff, the evidence it rests on, the decisions already settled that are not under review, and the settings of the skills the work follows, so members do not re-raise what the user has already decided. Give them the work, not your conclusion about it. Members work read-only and do not see each other's reviews.
+Give each reviewer the same question, artifact or diff, supporting evidence,
+decisions outside the review and applicable skill settings. Omit your
+conclusion about the work. Members work read-only and cannot see one
+another's reviews.
 
-Ask each for:
+Ask each member for:
 
-- a verdict: accept, accept with changes, or reject;
-- findings that stand only if a run or calculation shows them, or if they name the exact missing assumption;
-- risks, listed apart from findings;
-- for a conclusion, what evidence would change their verdict.
+- A verdict of accept, accept with changes, or reject.
+- Findings backed by a run or calculation, or naming the exact missing assumption.
+- Risks in a separate list.
+- For a conclusion, the evidence that would change the verdict.
 
-When the work is graded while it is iterated on, name a rubric in the brief and ask each member for its scores beside the verdict. For reports and plotbooks use the [review rubric](../report-writing/references/review-rubric.md). Without a named rubric, ask for no score. A score never replaces the verdict and never closes a finding.
+If grading during iteration, name the rubric and ask for scores alongside
+verdicts. For reports and plotbooks use the
+[review rubric](../report-writing/references/review-rubric.md). Ask for
+scores only with a named rubric. A score leaves the verdict and findings intact.
 
-For a code review, tell members not to mark down a narrow fix, a cosmetic change or a rare edge case for lacking a permanent test when the author shows evidence that it works, and to flag new tests that add little or repeat existing ones.
+For code, tell reviewers to accept evidence that narrow fixes, cosmetic
+changes or rare cases work without requiring permanent tests. Ask them to
+flag low-value or duplicate tests.
 
 ## Rounds
 
-One full review pass by every member is one round. Do not wait idle: when a review arrives, check its findings against the work and decide what to fix while the others run. Do not edit files a member is still reviewing. Wait for every member unless the project's settings mark one as non-blocking; a non-blocking member's late review is feedback, and its verdict and score are not recorded.
+Run all members in parallel for each round. Check findings as they arrive
+and plan fixes while others work. Leave files under active review untouched.
+Wait for every member unless project settings mark one non-blocking. Treat
+that member's late review as feedback and omit its verdict and score.
 
-When all blocking members have answered, collect the verdicts, then summarize the findings, where members disagree, and the next steps. Make the changes you agree with, record why you reject the others, and run a fresh round on the updated work. Tell members which earlier findings were fixed or rejected and why.
+After blocking members answer, collect verdicts and summarize findings,
+disagreements and next steps. Fix the findings you agree with and explain
+rejections in the record. In a fresh round on the updated work, tell members
+which earlier findings you fixed or rejected and why.
 
-Stop reviewing when every member accepts, or after the second round. What is still open then is handled by kind:
+Stop at unanimous acceptance or after round two. Then:
 
-- A finding (shown by a run or calculation, or naming an exact missing assumption) is fixed, or the claim it touches is withdrawn or marked unsupported. It never becomes a default. A finding you rejected that a member still upholds after the second round stays open unless a run or calculation in the record refutes it.
-- A disagreement of judgment that no run can settle: if it would change a scientific claim, ask the user; otherwise take a default, record it under "Agent defaults (unreviewed)" in `STATE.md` and continue ([decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report)).
-- Gated actions keep their gates whatever the reviews say.
+- Fix supported findings or withdraw affected claims or mark them unsupported.
+  Keep a rejected finding that a reviewer upholds in round two open unless a
+  recorded run or calculation refutes it. Findings cannot become defaults.
+- If evidence cannot settle a judgment call that changes a scientific claim,
+  ask the user. For other judgment calls, take a default and record it under
+  "Agent defaults (unreviewed)" in `STATE.md`. See
+  [decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report).
+- Follow the existing gates for consequential actions.
 
-Keep the scope fixed. A finding outside the question under review goes to the leftovers, not into this round. Once the real defects are fixed, do not add tests or helper functions only to answer optional comments or to raise a score.
+Put out-of-scope findings in leftovers. Once defects are fixed, skip tests
+or helpers that only answer optional comments or raise a score.
 
 ## Record
 
-Put the result in `RESULT.md`, in the report's review record when there is one, and in your final reply:
+Include this in `RESULT.md`, the report's review record if any, and your reply:
 
 ```markdown
 ## Council review
@@ -70,6 +94,8 @@ Missing: <provider not reachable, or none>
 | <model, effort> | reject | accept with changes |
 ```
 
-With a rubric, put the score after the verdict, as the rubric defines it: `accept with changes, 6.1/10, 0 blocking / 6 should-fix`. Add the scope score only when it is below its maximum. Compare a member's score with its own earlier round, never with another member's.
-
-Write "no verdict" or "no score" when a member gives none; never invent one. A council does not replace the human domain review the project requires.
+With a rubric, put its score after the verdict, for example
+`accept with changes, 6.1/10, 0 blocking / 6 should-fix`. Add a scope score
+only below its maximum. Compare scores across rounds for the same member
+only. Write "no verdict" or "no score" for missing responses. Obtain any
+human domain review the project requires.

@@ -5,26 +5,23 @@ description: Maintain shared BibTeX-format source records and claim-level citati
 
 # Source library
 
-Before starting, read this skill's settings where they exist: the user's
-`~/.config/agent-prefs/source-library.md`, then the project's `.agents/prefs/source-library.md`,
-which wins on a conflict. Settings set values and add rules; they never relax
-this skill's checks or approval gates.
+Read these files in order, skipping any that are absent:
+`~/.config/agent-prefs/source-library.md`, then `.agents/prefs/source-library.md`.
+Project settings take precedence. Neither file may weaken checks or approval gates.
 
-Read [the owning workflow](references/workflow.md). Locate the user's
-existing bibliography and citation conventions before making a new library.
+Read [the owning workflow](references/workflow.md). Find the user's
+bibliography and conventions before creating a library.
 
-Identify a source by its inspected edition, not just its title or URL. Reuse an
-existing key when it names the same source; preserve specifically cited older
-versions. Verify conflicting metadata against the source. Never invent a DOI,
-author, date or pinpoint to make a bibliography complete.
+Identify each source by the edition you inspected. Reuse a key for the same
+edition and retain specifically cited older versions. Verify conflicting metadata with the source
+and leave unknown DOIs, authors, dates or pinpoints unknown.
 
-Update the shared owning entry, then the affected citations. Keep passage
-locators beside claims, including claims in captions and tables. Register local
-evidence collections when they are independently citable, with member pinpoints
-and a provenance manifest; do not register every intermediate file.
+Update the owning entry, then affected citations. Put passage locators beside
+claims in prose, captions and tables. Register independently citable local
+collections with member pinpoints and a provenance manifest.
 
-Check global key/shorthand uniqueness, cited-key resolution, metadata and
-claim support separately. Build the affected reports with their actual backend
-and inspect linked citations and bibliography backreferences. Report unavailable
-sources or missing build tools as unverified, not passing. A local wording patch
-does not require migrating an otherwise working older citation system.
+Check global key and shorthand uniqueness, cited-key resolution, metadata and
+claim support separately. Build affected reports with their actual backend and
+inspect citation links and bibliography backreferences. Mark unavailable
+sources and missing build tools unverified. Keep a working older citation
+system for a local wording patch.

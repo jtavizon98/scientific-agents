@@ -9,18 +9,23 @@ metadata:
 
 # Model the domain
 
-Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches.
+Use data structures that prevent invalid states and remove repeated branches.
+Choose the smallest structure that captures the rule:
 
-Reach for:
+- A type for values that belong together, such as a histogram that stores
+  variances for its flow bins alongside other bins.
+- An enum or union for exclusive modes, such as a `PlotMode` in place of
+  separately validated flags.
+- A result type with a validity mask for values that would otherwise use
+  NaN or a sentinel.
+- A map or registry for repeated name dispatch.
+- A state machine for scattered flags and phase checks.
 
-- a **type that carries what belongs together**: a histogram whose underflow and overflow bins carry their variance like every other bin, instead of side arrays that every function must keep the same length;
-- an **enum or union for exclusive modes**: one `PlotMode` with the allowed combinations, not three boolean flags validated by hand in each caller;
-- a **result type with a validity mask** instead of NaN or a sentinel value that each caller must remember to test;
-- a **map or registry** instead of the same `if name == ...` chain in several files;
-- a **state machine** instead of scattered flags or phase checks.
+Reconsider when a change extends a branch chain, adds variables that must
+stay in sync or repeats a shape or flag assumption across files. Keep plain
+code when the logic is clear, local and unlikely to grow. An abstraction
+should remove branches or invalid states.
 
-Do not force it. Keep plain code when the shape is clear, local and unlikely to grow, and distrust an abstraction that adds indirection without removing branches or invalid states.
-
-You skipped this when a change adds one more branch to an if/else chain, when a second variable must stay in sync with the first, or when two files repeat the same assumption about array shapes or flag combinations.
-
-Related: [codebase-design](../codebase-design/SKILL.md), for where the new type's module and its seam go; [scientific-coding](../scientific-coding/SKILL.md), for the one owner of each convention.
+Use [codebase-design](../codebase-design/SKILL.md) to place the module and its
+seam, and [scientific-coding](../scientific-coding/SKILL.md) to assign each
+convention one owner.
