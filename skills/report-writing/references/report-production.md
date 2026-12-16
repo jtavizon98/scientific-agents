@@ -528,6 +528,28 @@ and rerun requests. Preserve the `.bib` as authored source; treat `.bbl`, `.bcf`
 `.blg`, `.run.xml` and the PDF as generated artifacts. If an external submission
 requires a `.bbl`, handle that as an explicit delivery requirement.
 
+#### Check the figure files TeX opened
+
+For external PDF, PNG, JPEG, EPS or JBIG2 graphics, run the final successful
+TeX pass with `-recorder`. Before visual review, compare its fresh recorder
+file with the complete figure list from the report plan. Include logos and
+converted graphics. Supply paths relative to your shell or absolute paths.
+
+```bash
+python "$S/report-writing/scripts/check_figure_inputs.py" \
+  --fls build/report.fls --pdf build/report.pdf figures/a.pdf figures/b.png
+```
+
+Use the PDF at the recorded output path. If latexmk moves it out of an
+auxiliary directory, run a final recorded TeX pass there and verify that
+PDF before copying it. This explicit preflight compares resolved paths, so a stale build-directory
+copy fails even if the filename matches. Inspect the JSON paths and SHA-256
+hashes. On failure, rebuild in a fresh directory and check again. Keep the
+recorder, PDF and inputs together and unchanged. Hashes describe the files
+at check time. The recorder lists opened files and cannot prove which pixels
+were painted or recover earlier bytes. For other image formats, verify their
+inputs separately.
+
 Borrow a reference report's portrait layout, approachable reading routes,
 restrained labelled colour, readable code blocks and dependency diagrams when
 those serve the report's question. Adapt the presentation without importing

@@ -625,10 +625,12 @@ same steps and repeats them until the references settle:
 pdflatex -interaction=nonstopmode -halt-on-error report.tex
 biber report
 pdflatex -interaction=nonstopmode -halt-on-error report.tex
-pdflatex -interaction=nonstopmode -halt-on-error report.tex
+pdflatex -recorder -interaction=nonstopmode -halt-on-error report.tex
 \end{lstlisting}
-Inspect both logs and the rendered PDF \cite[Bibliography and reader-verifiable
-  pinpoints]{skill:report-production}:
+Before visual review, compare the figure paths in \code{report.fls} with the planned
+files using \code{check\_figure\_inputs.py}. A build directory can hide a newer figure
+with the same name. Inspect both logs and the rendered PDF \cite[Bibliography and
+  reader-verifiable pinpoints]{skill:report-production}:
 \begin{itemize}
   \item missing or duplicate keys, malformed data, unresolved references, rerun requests and
         material layout warnings;

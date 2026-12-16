@@ -59,6 +59,13 @@ To rebuild the figure, delete `docs/guide/build/custom` first. Read
 python skills/report-writing/scripts/check_report_sources.py --root docs/guide --quantities \
   docs/guide/handbook.tex docs/guide/preamble.tex docs/guide/chapters/*.tex
 
+set -e
+# latexmk moves the output. Record one final pass and check it before copying.
+(cd docs/guide && pdflatex -recorder -interaction=nonstopmode -halt-on-error -output-directory=build handbook.tex)
+python skills/report-writing/scripts/check_figure_inputs.py --fls docs/guide/build/handbook.fls \
+  --pdf docs/guide/build/handbook.pdf docs/guide/build/custom/example-counts.pdf &&
+  cp docs/guide/build/handbook.pdf docs/guide/handbook.pdf
+
 # Render gate on the built PDF
 mkdir -p docs/guide/build/session
 # Start with no exceptions; record a page only after reading it (see below)

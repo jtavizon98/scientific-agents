@@ -77,7 +77,9 @@ For substantial collaborator-facing reports:
    and check each material claim against delivered evidence separately.
 3. Resolve findings through the primary writing owner.
 4. Validate sources, factual, numerical and domain claims separately.
-5. Compile and inspect warnings.
+5. Compile and inspect warnings. For external graphics, [check the figure
+   files TeX opened](references/report-production.md#check-the-figure-files-tex-opened)
+   before visual review.
 6. Before visual delegation, run applicable build, geometry, printed-value,
    inventory and navigation checks over the complete artifact. Mark missing
    checks as not assessed and follow project preflight. Use an explicit economy
