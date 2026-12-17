@@ -503,7 +503,7 @@ wrapper on 15 December 2026. Write the new version to a new file in the same
 directory and rename it over the old one:
 
 ```bash
-cp -p script.sh script.sh.new   # or write script.sh.new directly
+cp script.sh script.sh.new   # or write script.sh.new directly (cp -p fails on filesystems that cannot keep permissions)
 # edit script.sh.new, then check it: bash -n script.sh.new
 mv -f script.sh.new script.sh
 ```
