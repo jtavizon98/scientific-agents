@@ -1,21 +1,23 @@
 \chapter{Present the Work}\label{ch:talks}
 
-A talk is an argument the audience hears once, in order, from the person who presents it.
-The agent can draft the deck, but the presenter must be able to defend every frame. They
-judge a deck by looking at it and learn whether they can defend it by giving the talk
-aloud, so the agent shows a rendered skeleton first and prepares the rehearsal.
+A talk is an argument the audience hears once, in order, from the person who
+presents it. The agent can draft the deck, but the presenter must be able to
+defend every frame. They judge a deck by looking at it and learn whether they
+can defend it by giving the talk aloud, so the agent shows a rendered skeleton
+first and prepares the rehearsal.
 
-Beamer, the \LaTeX\ class used here, calls a slide a frame. A frame that reveals its
-content step by step with \code{\\pause} becomes several PDF pages, one per overlay,
-which share one page label. The render gate and the review inbox are those of
-Chapter~\ref{ch:reports}.
+Beamer, the \LaTeX\ class used here, calls a slide a frame. A frame that
+reveals its content step by step with \code{\\pause} becomes several PDF pages,
+one per overlay, which share one page label. The render gate and the review
+inbox are those of Chapter~\ref{ch:reports}.
 
 \section{Settle the storyline on a skeleton}
 
 \begin{headline}
-  The agent writes the storyline and builds a skeleton: every main frame with its claim
-  and a placeholder for its figure. The presenter confirms the rendered skeleton before
-  any polish, and a later change of structure goes back to them as its own question.
+  The agent writes the storyline and builds a skeleton: every main frame with
+  its claim and a placeholder for its figure. The presenter confirms the
+  rendered skeleton before any polish, and a later change of structure goes
+  back to them as its own question.
 \end{headline}
 
 \begin{table}[H]
@@ -49,9 +51,9 @@ Chapter~\ref{ch:reports}.
     each with its reason. \\
     \bottomrule
   \end{tabularx}
-  \caption{The storyline contract \cite[The storyline contract]{skill:deck-production}.
-    Choices the agent made alone are listed in it as agent defaults.}
-  \label{tab:talks-storyline}
+  \caption{The storyline contract \cite[The storyline
+           contract]{skill:deck-production}. Choices the agent made alone are
+           listed in it as agent defaults.} \label{tab:talks-storyline}
 \end{table}
 
 \begin{figure}[H]
@@ -78,17 +80,17 @@ Chapter~\ref{ch:reports}.
       the source} (build.south west);
     \draw[flow] (teach)--(inbox);
   \end{tikzpicture}
-  \caption{From source material to a deck awaiting review \cite[Storyline and skeleton;
-      Build; Check, rehearse and deliver]{skill:presentations}.}
-  \label{fig:talks-flow}
+  \caption{From source material to a deck awaiting review \cite[Storyline and
+           skeleton; Build; Check, rehearse and deliver]{skill:presentations}.}
+           \label{fig:talks-flow}
 \end{figure}
 
 \section{Build the deck}
 
 \begin{headline}
-  Each frame title states a claim, the figures are the reviewed plotbook files, the diagrams
-  are the study's asset files, and the talk adds no claim the written work does not
-  support.
+  Each frame title states a claim, the figures are the reviewed plotbook files,
+  the diagrams are the study's asset files, and the talk adds no claim the
+  written work does not support.
 \end{headline}
 
 \begin{table}[H]
@@ -111,36 +113,43 @@ Chapter~\ref{ch:reports}.
     \bottomrule
   \end{tabularx}
   \caption{Kinds of talk \cite[Kinds of talk]{skill:deck-production}.}
-  \label{tab:talks-kinds}
+           \label{tab:talks-kinds}
 \end{table}
 
 Slide rules \cite[Slide rules]{skill:deck-production}:
 \begin{itemize}
-  \item one idea per frame, in the audience's words; at most 120 words set on a main frame;
-  \item \code{\\pause} only where the audience must see the problem before the answer;
-  \item a \code{\\scriptsize} source line under every figure or number from a published
-        source; for an audience outside the group, no unpublished document named on a slide;
-  \item every number generated from the artifact that owns it; no figure cropped of an axis;
-  \item key numbers and the take-away in filled boxes; an equation's terms commented in place
-        with \code{\\underbrace};
+  \item one idea per frame, in the audience's words; at most 120 words set on a
+        main frame;
+  \item \code{\\pause} only where the audience must see the problem before the
+        answer;
+  \item a \code{\\scriptsize} source line under every figure or number from a
+        published source; for an audience outside the group, no unpublished
+        document named on a slide;
+  \item every number generated from the artifact that owns it; no figure
+        cropped of an axis;
+  \item key numbers and the take-away in filled boxes; an equation's terms
+        commented in place with \code{\\underbrace};
   \item backup frames linked from the frame that raises the question, and back;
-  \item for a talk from your own study, the report's diagrams input from the study's
-        \code{assets/} files with the same number macros, and the plotbook's navigation strip
-        (the processing chain with the current step highlighted) in the footer of frames about
-        one step \cite[Diagrams and navigation]{skill:deck-production}.
+  \item for a talk from your own study, the report's diagrams input from the
+        study's \code{assets/} files with the same number macros, and the
+        plotbook's navigation strip (the processing chain with the current step
+        highlighted) in the footer of frames about one step \cite[Diagrams and
+        navigation]{skill:deck-production}.
 \end{itemize}
 
-The template, a 16:9 Beamer deck and an A0 poster in the reports' palette, builds with
-LuaLaTeX for the theme's Fira Sans. The presenter gets the source with the first draft
-and their own edits are kept word for word; each request they make becomes a check that
-runs on every build \cite[The presenter's source]{skill:deck-production}.
+The template, a 16:9 Beamer deck and an A0 poster in the reports' palette,
+builds with LuaLaTeX for the theme's Fira Sans. The presenter gets the source
+with the first draft and their own edits are kept word for word; each request
+they make becomes a check that runs on every build \cite[The presenter's
+source]{skill:deck-production}.
 
 \section{Check and deliver}
 
 \begin{headline}
-  Every build passes the slides gate. Independent review runs at three milestones: the
-  skeleton, the draft for the person who asked for the talk, and the final. The presenter
-  rehearses aloud from a rehearsal pack, and what the rehearsal finds goes back into the deck.
+  Every build passes the slides gate. Independent review runs at three
+  milestones: the skeleton, the draft for the person who asked for the talk,
+  and the final. The presenter rehearses aloud from a rehearsal pack, and what
+  the rehearsal finds goes back into the deck.
 \end{headline}
 
 \begin{table}[H]
@@ -162,8 +171,8 @@ runs on every build \cite[The presenter's source]{skill:deck-production}.
     Text past the slide edge fails & The audience cannot read it. \\
     \bottomrule
   \end{tabularx}
-  \caption{What the slides profile changes \cite[Slides]{skill:render-workflow}.}
-  \label{tab:talks-gate}
+  \caption{What the slides profile changes
+           \cite[Slides]{skill:render-workflow}.} \label{tab:talks-gate}
 \end{table}
 
 \begin{itemize}

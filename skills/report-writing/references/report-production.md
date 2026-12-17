@@ -559,10 +559,14 @@ Record the reference and scope of adaptation in the reader/methodology map.
 
 ### Readable source and numerical presentation
 
-Use latexindent with a project settings file for authored LaTeX: two-space
-indentation and approximately 90-character prose lines. Preserve paragraphs,
-deliberate equation/table breaks, code and verbatim content. Run the formatting
-check before handback; formatting must be idempotent. Format generated tables
+Use latexindent with a project settings file for authored LaTeX, starting from
+the [handbook's settings](https://github.com/jtavizon98/scientific-agents/blob/main/docs/guide/latexindent.yaml):
+two-space indentation and prose wrapped at 80 columns. Preserve paragraphs,
+deliberate equation/table breaks, code and verbatim content; list every custom
+listing environment under `verbatimEnvironments`. Format through the checker
+(`--write`, or `--format-stdin` from an editor), never by running latexindent
+directly: the checker refuses any change TeX would read differently. Run the
+formatting check before handback; formatting must be idempotent. Format generated tables
 through their generator where needed, not by editing outputs.
 
 Use siunitx for reported numerical values, quantities, percentages and units:
@@ -592,8 +596,13 @@ It needs `latexindent`. Paths
 are arguments: `--root` (default: the current directory) bounds the sources,
 `--bib-dir` names the shared library (default: `<root>/bib` if present;
 without one, resources only need to exist), and `--latexindent-config` names the
-settings file (default: `<root>/latexindent.yaml` if present, else latexindent
-defaults). It exits non-zero on any finding. Its scan lists candidates, not
+settings file (default: `<root>/latexindent.yaml`, else
+`<root>/latex/latexindent.yaml`, else latexindent defaults). It leaves a source
+unchanged and fails when formatting would change a word, comment, paragraph
+break, verbatim body or control space, or when the source uses a listing
+environment defined under `--root` that the settings do not keep verbatim.
+`--format-stdin` (with optional `--lines FIRST-LAST`) applies the same rules to
+standard input for editors. It exits non-zero on any finding. Its scan lists candidates, not
 violations; review each.
 
 ## Writing character

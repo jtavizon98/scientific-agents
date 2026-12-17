@@ -1,14 +1,15 @@
 \chapter{Make It Yours}\label{ch:yours}
 
-These skills are one person's working style, built during a physics thesis. They are
-meant to be taken apart. This chapter says how to adapt them without losing what makes
-them useful: rules that live in one place and reach every agent you use.
+These skills are one person's working style, built during a physics thesis.
+They are meant to be taken apart. This chapter says how to adapt them without
+losing what makes them useful: rules that live in one place and reach every
+agent you use.
 
 \section{Start small}
 
 \begin{headline}
-  Install the whole \code{skills/} folder, because the skills link to each other, but
-  begin by calling only three.
+  Install the whole \code{skills/} folder, because the skills link to each
+  other, but begin by calling only three.
 \end{headline}
 
 \begin{table}[H]
@@ -24,25 +25,26 @@ them useful: rules that live in one place and reach every agent you use.
     \bottomrule
   \end{tabularx}
   \caption{The first three skills \cite[Make it yours]{pstack:guide}.}
-  \label{tab:yours-start}
+           \label{tab:yours-start}
 \end{table}
 
-Work plainly for a while, watch where agents fail, and add a skill or a check when the
-same failure shows up twice.
+Work plainly for a while, watch where agents fail, and add a skill or a check
+when the same failure shows up twice.
 
 \section{Keep your settings beside each skill}
 
 \begin{headline}
-  Do not edit a shared skill to record where your files are or who approves a cleanup.
-  Keep those facts in a settings file for the skill that acts on them, and let the skills
-  say ``the user'' and ``the project''.
+  Do not edit a shared skill to record where your files are or who approves a
+  cleanup. Keep those facts in a settings file for the skill that acts on them,
+  and let the skills say ``the user'' and ``the project''.
 \end{headline}
 
-Every skill reads \code{\textasciitilde/.config/agent-prefs/<skill>.md} (your preferences in
-every project, kept in your dotfiles) and then \code{.agents/prefs/<skill>.md} in the project,
-which wins on a conflict. A rule placed there arrives when its skill loads; one long personal
-file read at the start of a session is easy to lose. Table~\ref{tab:yours-owners} shows where
-each kind of rule belongs.
+Every skill reads \code{\textasciitilde/.config/agent-prefs/<skill>.md} (your
+preferences in every project, kept in your dotfiles) and then
+\code{.agents/prefs/<skill>.md} in the project, which wins on a conflict. A
+rule placed there arrives when its skill loads; one long personal file read at
+the start of a session is easy to lose. Table~\ref{tab:yours-owners} shows
+where each kind of rule belongs.
 
 \begin{table}[H]
   \small
@@ -63,16 +65,16 @@ each kind of rule belongs.
     \code{RESULT.md}. \\
     \bottomrule
   \end{tabularx}
-  \caption{Where a rule belongs. A client's own memory feature is read by that client only,
-    so it should hold transient context, not rules.}
-  \label{tab:yours-owners}
+  \caption{Where a rule belongs. A client's own memory feature is read by that
+           client only, so it should hold transient context, not rules.}
+           \label{tab:yours-owners}
 \end{table}
 
 \section{Let lessons reach the file that owns them}
 
 \begin{headline}
-  A rule that nothing enforces is the first to be forgotten. Route lessons to their owner
-  and enforce repeated corrections.
+  A rule that nothing enforces is the first to be forgotten. Route lessons to
+  their owner and enforce repeated corrections.
 \end{headline}
 
 \begin{figure}[H]
@@ -92,33 +94,36 @@ each kind of rule belongs.
     \draw[flow] (again)--(correct);
     \draw[flow] (correct)--(enf);
   \end{tikzpicture}
-  \caption{Two routes for a lesson \cites[Extract lessons; Apply]{skill:reflect}[Fix each
-      class at the highest level that works; Keep the rule table]{skill:correct}.}
-  \label{fig:yours-lessons}
+  \caption{Two routes for a lesson \cites[Extract lessons;
+           Apply]{skill:reflect}[Fix each class at the highest level that
+           works; Keep the rule table]{skill:correct}.}
+           \label{fig:yours-lessons}
 \end{figure}
 
-\code{correct} prefers structure or a check over another sentence of instructions.
+\code{correct} prefers structure or a check over another sentence of
+instructions.
 
 \section{Choose how much to delegate}
 
 \begin{headline}
-  The default here is to decide, record and report (Chapter~\ref{ch:decisions}). Which
-  actions count as reversible depends on your project.
+  The default here is to decide, record and report
+  (Chapter~\ref{ch:decisions}). Which actions count as reversible depends on
+  your project.
 \end{headline}
 
-Agents proceed on reversible work and on defensible scientific defaults, and every
-default stays visible until you review it. If your branches are shared, or your review
-inbox is a shared folder, say so in your settings and the gates move accordingly
-\cite[Decide, record, report]{skill:actions}.
+Agents proceed on reversible work and on defensible scientific defaults, and
+every default stays visible until you review it. If your branches are shared,
+or your review inbox is a shared folder, say so in your settings and the gates
+move accordingly \cite[Decide, record, report]{skill:actions}.
 
 \section{Stay current without being dragged along}
 
 You can take the skills in two ways:
 \begin{itemize}
   \item \textbf{follow:} install the repository as a plugin and follow it;
-  \item \textbf{own:} copy the skills you want and own them, recording the commit you copied
-        from.
+  \item \textbf{own:} copy the skills you want and own them, recording the
+        commit you copied from.
 \end{itemize}
-This repository does the same for the skills it adapted from others: each records its
-upstream commit, and a weekly job opens an issue when an upstream changes. Adopting a
-change is then a reviewed edit, not an automatic update.
+This repository does the same for the skills it adapted from others: each
+records its upstream commit, and a weekly job opens an issue when an upstream
+changes. Adopting a change is then a reviewed edit, not an automatic update.

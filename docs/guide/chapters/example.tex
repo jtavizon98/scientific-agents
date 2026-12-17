@@ -1,11 +1,12 @@
 \chapter{Worked Example: From a Question to a Reviewed Report}\label{ch:example}
 
-This chapter walks one small task from question to figure to report to review, using the
-synthetic counting example of the repository \cite[Two renderers, one evidence
-  contract]{example:custom-plotting}. It uses no measured data, so the task is tiny on
-purpose: what matters is the order of the steps and the evidence each one leaves. The
-same chapter is also how this handbook was built: it follows the report-writing
-procedure, and its own review is the last step below.
+This chapter walks one small task from question to figure to report to review,
+using the synthetic counting example of the repository \cite[Two renderers, one
+evidence contract]{example:custom-plotting}. It uses no measured data, so the
+task is tiny on purpose: what matters is the order of the steps and the
+evidence each one leaves. The same chapter is also how this handbook was built:
+it follows the report-writing procedure, and its own review is the last step
+below.
 
 \section{State the question and the contract}
 
@@ -13,8 +14,9 @@ procedure, and its own review is the last step below.
   Write the stage record before drawing anything (Chapter~\ref{ch:code}).
 \end{headline}
 
-\textbf{Question.} How many of six synthetic entries fall into each of three fixed bins, and
-does the plotted histogram show the same numbers as an independent hand count?
+\textbf{Question.} How many of six synthetic entries fall into each of three
+fixed bins, and does the plotted histogram show the same numbers as an
+independent hand count?
 
 \begin{table}[H]
   \small
@@ -34,29 +36,30 @@ does the plotted histogram show the same numbers as an independent hand count?
     \bottomrule
   \end{tabularx}
   \caption{The stage record of the example, written before the recipe is run
-    \cite[Establish the scientific contract]{skill:coding}.}
-  \label{tab:example-stage}
+           \cite[Establish the scientific contract]{skill:coding}.}
+           \label{tab:example-stage}
 \end{table}
 
 The plotted quantity is an equation first. With samples $x_j$ and edges
 $e_0<e_1<e_2<e_3$, the content of bin $i$ is
 \begin{equation}
-  N_i = \sum_{j=1}^{6} \mathbf{1}\!\left[e_{i-1}\le x_j<e_i\right],
-  \qquad i=1,2,3,
-  \label{eq:counts}
+  N_i = \sum_{j=1}^{6} \mathbf{1}\!\left[e_{i-1}\le x_j<e_i\right], \qquad
+  i=1,2,3, \label{eq:counts}
 \end{equation}
-where $\mathbf{1}[\cdot]$ is 1 when sample $x_j$ lies in bin $i$ and 0 otherwise. The figure
-shows $N_i$ as a function of the coordinate, with $N_i$ on its vertical axis \cite[Design
-  and iterate at two scales]{skill:plot-production}.
+where $\mathbf{1}[\cdot]$ is 1 when sample $x_j$ lies in bin $i$ and 0
+otherwise. The figure shows $N_i$ as a function of the coordinate, with $N_i$
+on its vertical axis \cite[Design and iterate at two
+scales]{skill:plot-production}.
 
 \section{Run the recipe and keep its evidence}
 
 \begin{headline}
-  The recipe checks its own counts against the oracle before it draws, and leaves its
-  evidence next to the figure.
+  The recipe checks its own counts against the oracle before it draws, and
+  leaves its evidence next to the figure.
 \end{headline}
 
-From the repository root, with a Python environment that has NumPy and Matplotlib:
+From the repository root, with a Python environment that has NumPy and
+Matplotlib:
 \begin{lstlisting}
 python examples/custom-plotting/render.py --renderer matplotlib \
   --out docs/guide/build/custom
@@ -76,8 +79,7 @@ python examples/custom-plotting/render.py --renderer matplotlib \
     \draw[flow] (o)--node[above,lbl]{yes}(draw);
     \draw[flow] (o)--node[right,lbl]{no}(stop);
   \end{tikzpicture}
-  \caption{What the recipe does.}
-  \label{fig:example-recipe}
+  \caption{What the recipe does.} \label{fig:example-recipe}
 \end{figure}
 
 The evidence written next to the figure:
@@ -87,17 +89,17 @@ The evidence written next to the figure:
   \item an inventory of the rendered page;
   \item an applicability record for the render gate.
 \end{itemize}
-The recipe refuses to reuse an output directory, so old evidence cannot be mixed with new.
-Figure~\ref{fig:example} is its output.
+The recipe refuses to reuse an output directory, so old evidence cannot be
+mixed with new. Figure~\ref{fig:example} is its output.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{build/custom/example-counts.pdf}
   \caption{Synthetic example: entries $N_i$ per bin, as in
-    Equation~\ref{eq:counts}. Read the three printed bin values, 2, 3 and 1, and the total
-    of 6 at the top right: they agree with the independent hand count. There are no
-    measured data.}
-  \label{fig:example}
+           Equation~\ref{eq:counts}. Read the three printed bin values, 2, 3
+           and 1, and the total of 6 at the top right: they agree with the
+           independent hand count. There are no measured data.}
+           \label{fig:example}
 \end{figure}
 
 \evidence\ The oracle and the computed counts agree: $N=(2,3,1)$, total $6$. This supports
@@ -107,19 +109,20 @@ only the declared coverage, which is these six samples and three bins
 \section{Write the report around the figure}
 
 \begin{headline}
-  A report for this question can be one page, and its claim is limited to the synthetic
-  input.
+  A report for this question can be one page, and its claim is limited to the
+  synthetic input.
 \end{headline}
 
 The one-page report \cite[Source traceability and corroboration; Design the
-  argument]{skill:report-production}:
+argument]{skill:report-production}:
 \begin{itemize}
   \item opens with the question, the answer and its status;
-  \item introduces Figure~\ref{fig:example} before interpreting it, states what is held fixed
-        (samples and edges) and which feature answers the question (the three printed bin
-        values);
-  \item cites the source that owns each claim: the recipe's evidence for the counts, the stage
-        record for the contract, a workflow document only for why the checks come in this order.
+  \item introduces Figure~\ref{fig:example} before interpreting it, states what
+        is held fixed (samples and edges) and which feature answers the
+        question (the three printed bin values);
+  \item cites the source that owns each claim: the recipe's evidence for the
+        counts, the stage record for the contract, a workflow document only for
+        why the checks come in this order.
 \end{itemize}
 
 \gap\ A report that said ``the method works'' would claim more than a synthetic check can
@@ -129,27 +132,33 @@ inputs, and the page carries the values it should.
 \section{Review in separate tracks}
 
 \begin{headline}
-  Each review track of Chapter~\ref{ch:reports} answers one question. For this handbook
-  they run as follows, from the repository root.
+  Each review track of Chapter~\ref{ch:reports} answers one question. For this
+  handbook they run as follows, from the repository root.
 \end{headline}
 
 \begin{description}
-  \item[Source] \code{skills/report-writing/scripts/check_report_sources.py} checks the chapter
-        sources for duplicate bibliography keys, \texttt{\textbackslash addbibresource} targets
-        outside the shared library, hand-written bibliography blocks and formatting drift. A
-        reader verifies pinpoints by following each citation to its entry.
-  \item[Build and bibliography] \code{latexmk} runs \code{pdflatex} and \code{biber} until
-        references settle; the \code{.log} and \code{.blg} files are read for unresolved keys or
-        references.
-  \item[Rendered pages] \code{skills/render-review/scripts/render_gate.py gate} binds the PDF,
-        its log and an applicability contract by SHA-256 and writes \code{gate.json} and a review
-        packet. The contract records, for each optional check, why it does not apply here. A
-        \code{fail} blocks visual review until it is fixed or waived \cite[Command;
-          Rules]{skill:render-workflow}.
-  \item[Reading tasks] After the gate, a reviewer receives selected page images, never the PDF,
-        with the tasks to perform: read the axis labels in Figure~\ref{fig:example}, find the bin
-        with three entries, and say what the page claims \cite[Figure and page
-          tasks]{skill:visual-review}.
+  \item[Source] \code{skills/report-writing/scripts/check_report_sources.py}
+                checks the chapter sources for duplicate bibliography keys,
+                \texttt{\textbackslash addbibresource} targets outside the
+                shared library, hand-written bibliography blocks and formatting
+                drift. A reader verifies pinpoints by following each citation
+                to its entry.
+  \item[Build and bibliography] \code{latexmk} runs \code{pdflatex} and
+                                \code{biber} until references settle; the
+                                \code{.log} and \code{.blg} files are read for
+                                unresolved keys or references.
+  \item[Rendered pages] \code{skills/render-review/scripts/render_gate.py gate}
+                        binds the PDF, its log and an applicability contract by
+                        SHA-256 and writes \code{gate.json} and a review
+                        packet. The contract records, for each optional check,
+                        why it does not apply here. A \code{fail} blocks visual
+                        review until it is fixed or waived \cite[Command;
+                        Rules]{skill:render-workflow}.
+  \item[Reading tasks] After the gate, a reviewer receives selected page
+                       images, never the PDF, with the tasks to perform: read
+                       the axis labels in Figure~\ref{fig:example}, find the
+                       bin with three entries, and say what the page claims
+                       \cite[Figure and page tasks]{skill:visual-review}.
 \end{description}
 
 \review\ The gate's status is mechanical evidence about layout, fonts, build errors and

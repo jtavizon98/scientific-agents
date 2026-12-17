@@ -4,7 +4,15 @@
 Checks, per run: duplicate bibliography keys and shorthands across the shared
 library, `\\addbibresource` targets that do not resolve to a file in that
 library, hand-written `thebibliography` blocks, and formatting drift against the
-latexindent config. `--forbid-path PREFIX` flags any library entry or source that
+latexindent config. Formatting is refused, and the source left unchanged, when
+it would change a word, a comment, a paragraph break, the body of a verbatim
+environment or inline verbatim command, or the space after a control space, or
+when the source uses a listing environment defined under the root
+(`\\newtcblisting`, `\\lstnewenvironment`, `\\newminted`,
+`\\DefineVerbatimEnvironment`, or an environment built on
+`\\VerbatimEnvironment`) that the config does not keep verbatim.
+`--format-stdin` applies the same rules to LaTeX read from standard input and
+writes the result to standard output, for editors. `--forbid-path PREFIX` flags any library entry or source that
 cites a path inside a folder below PREFIX, such as a working-session folder.
 `--quantities` also flags likely raw quantities. `--urls` flags every web
 address a source prints (`\\url`, `\\href`) that is not the `url` of an entry in
@@ -19,6 +27,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 
@@ -67,6 +76,131 @@ def uncited_urls(text, known):
     return [url for url in dict.fromkeys(printed) if url.replace('\\', '').rstrip('/') not in known]
 
 
+def latexindent_settings(root):
+    """The project's latexindent settings: <root>/latexindent.yaml, else <root>/latex/latexindent.yaml."""
+    for candidate in (root/'latexindent.yaml', root/'latex'/'latexindent.yaml'):
+        if candidate.is_file():
+            return candidate.resolve()
+    return None
+
+
+def verbatim_environments(config):
+    """Environments latexindent keeps verbatim: its defaults plus those the settings file lists."""
+    names = {'verbatim', 'lstlisting', 'minted'}
+    block = re.search(r'^verbatimEnvironments:\n((?:[ \t]+.*\n?)*)', config.read_text() if config else '', re.M)
+    if block:
+        names |= set(re.findall(r'^\s+(\S+):\s*1\s*$', block.group(1), re.M))
+    return names
+
+
+def uncommented(text):
+    return re.sub(r'(?<!\\)%.*', '', text)
+
+
+def braced(text, start):
+    """The contents of the brace group whose opening brace ends at start."""
+    depth, i = 1, start
+    while i < len(text) and depth:
+        if text[i] == '\\':
+            i += 2
+            continue
+        depth += {'{': 1, '}': -1}.get(text[i], 0)
+        i += 1
+    return text[start:i - 1]
+
+
+LISTING = re.compile(r'\\(?:lstnewenvironment|newtcblisting|DeclareTCBListing|NewTCBListing|RenewTCBListing'
+                     r'|DefineVerbatimEnvironment|RecustomVerbatimEnvironment)\*?\s*(?:\[[^\]]*\]\s*)?'
+                     r'\{\s*([^}\s]+)\s*\}')
+MINTED = re.compile(r'\\newminted\s*(?:\[\s*([^\]\s]*)\s*\])?\s*\{\s*([^}\s]+)\s*\}')
+ENVIRONMENT = re.compile(r'\\(?:(?:re)?newenvironment\*?\s*\{\s*([^}\s]+)\s*\}(?:\s*\[[^\]]*\]){0,2}'
+                         r'|(?:New|Renew|Provide|Declare)DocumentEnvironment\s*\{\s*([^}\s]+)\s*\}\s*\{[^}]*\})\s*\{')
+
+
+def listing_definitions(text):
+    """Names of environments whose body the text defines as verbatim."""
+    text = uncommented(text)
+    names = set(LISTING.findall(text))
+    names |= {name or language + 'code' for name, language in MINTED.findall(text)}
+    names |= {m.group(1) or m.group(2) for m in ENVIRONMENT.finditer(text)
+              if r'\VerbatimEnvironment' in braced(text, m.end())}
+    return names
+
+
+def project_listings(root):
+    """Listing environments defined in any .tex, .sty or .cls file under root, outside hidden folders."""
+    names = set()
+    for folder, subfolders, files in os.walk(root):
+        subfolders[:] = [name for name in subfolders if not name.startswith('.')]
+        for name in files:
+            if name.endswith(('.tex', '.sty', '.cls')):
+                names |= listing_definitions(Path(folder, name).read_text(errors='replace'))
+    return names
+
+
+def undeclared_listings(text, listings, verbatim):
+    """Listing environments the text uses that latexindent would format as prose."""
+    used = re.findall(r'\\begin\s*\{\s*([^}\s]+)\s*\}', uncommented(text))
+    return [name for name in dict.fromkeys(used) if name in listings | listing_definitions(text)
+            and name not in verbatim]
+
+
+INLINE_VERBATIM = re.compile(r'\\(?:verb|Verb|lstinline|path|mintinline\s*\{[^}]*\})\*?\s*(?:\[[^\]]*\])?'
+                             r'(?:\{[^{}]*\}|([^\w\s{])(?:(?!\1).)*\1)')
+
+
+def literal_text(text, verbatim):
+    """Verbatim environment bodies and inline verbatim commands, whose spaces and line breaks are content."""
+    names = '|'.join(re.escape(name) for name in sorted(verbatim, key=len, reverse=True))
+    environments = re.findall(r'\\begin\{(' + names + r')\}(.*?)\\end\{\1\}', text, re.S)
+    return environments, [match.group(0) for match in INLINE_VERBATIM.finditer(text)]
+
+
+def control_spaces(text):
+    """Whether each control space (backslash then whitespace) is followed by a further space token."""
+    return [(w[0] != '\n' and len(w) > 1) or '\n' in w[1:]
+            for w in re.findall(r'(?<!\\)(?:\\\\)*\\(\s+)', text)]
+
+
+def tex_reads_the_same(before, after, verbatim=frozenset()):
+    """Formatting may change only indentation and line breaks between words.
+
+    The words, comments and paragraph breaks must match, as must verbatim bodies
+    (byte for byte) and control spaces."""
+    def comments(text):
+        return sorted(c.strip() for c in re.findall(r'(?<!\\)%.*', text))
+
+    def paragraphs(text):
+        return [words for words in (p.split() for p in re.split(r'\n(?:[ \t]*\n)+', text)) if words]
+    return (paragraphs(before) == paragraphs(after) and comments(before) == comments(after)
+            and literal_text(before, verbatim) == literal_text(after, verbatim)
+            and control_spaces(before) == control_spaces(after))
+
+
+def run_latexindent(text, config, lines=None):
+    with tempfile.TemporaryDirectory(prefix='latexindent-') as scratch:
+        command = ['latexindent', '-m', '-c=' + scratch]
+        if config:
+            command.append('-l=' + str(config))
+        if lines:
+            command += ['--lines', lines]
+        result = subprocess.run(command + ['-'], input=text, env={**os.environ, 'HOME': scratch},
+                                text=True, capture_output=True, check=True)
+    if text.strip() and not result.stdout.strip():
+        raise RuntimeError(f'latexindent returned nothing: {result.stderr[:200]}')
+    return result.stdout
+
+
+def format_safely(text, config, listings, verbatim, lines=None):
+    """The formatted text and the reasons, if any, it must not replace the original."""
+    problems = [('LISTING NOT VERBATIM IN LATEXINDENT SETTINGS', name)
+                for name in undeclared_listings(text, listings, verbatim)]
+    after = run_latexindent(text, config, lines)
+    if after != text and (problems or not tex_reads_the_same(text, after, verbatim)):
+        problems.append(('UNSAFE FORMAT, LEFT UNCHANGED', ''))
+    return after, problems
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='apply source formatting')
@@ -80,21 +214,36 @@ def main():
                              '\\addbibresource targets must resolve to files inside it. '
                              'Without a library they only need to exist.')
     parser.add_argument('--latexindent-config', type=Path,
-                        help='latexindent settings file (default: <root>/latexindent.yaml '
-                             'if it exists, else latexindent defaults)')
+                        help='latexindent settings file (default: <root>/latexindent.yaml, else '
+                             '<root>/latex/latexindent.yaml, else latexindent defaults)')
     parser.add_argument('--forbid-path', action='append', default=[], metavar='PREFIX',
                         help='fail when the library or a source cites a path inside a folder below PREFIX '
                              '(repeatable; for example working-session records)')
-    parser.add_argument('sources', nargs='+', type=Path)
+    parser.add_argument('--format-stdin', action='store_true',
+                        help='format LaTeX from standard input to standard output under the same '
+                             'refusal rules; exit 1 with the reasons on standard error instead')
+    parser.add_argument('--lines', metavar='FIRST-LAST',
+                        help='with --format-stdin, format only these lines (latexindent --lines)')
+    parser.add_argument('sources', nargs='*', type=Path)
     args = parser.parse_args()
+    if args.format_stdin == bool(args.sources) or (args.lines and not args.format_stdin):
+        parser.error('give sources, or --format-stdin (optionally with --lines) and no sources')
     root = args.root.resolve(strict=True)
     bib_dir = args.bib_dir or (root/'bib' if (root/'bib').is_dir() else None)
     if bib_dir is not None:
         bib_dir = bib_dir.resolve(strict=True)
-    config = args.latexindent_config or root/'latexindent.yaml'
-    config = config.resolve(strict=True) if config.is_file() else None
-    if args.latexindent_config and config is None:
+    if args.latexindent_config and not args.latexindent_config.is_file():
         parser.error(f'latexindent config not found: {args.latexindent_config}')
+    config = args.latexindent_config.resolve() if args.latexindent_config else latexindent_settings(root)
+    verbatim = verbatim_environments(config)
+    listings = project_listings(root)
+    if args.format_stdin:
+        text = sys.stdin.read()
+        after, problems = format_safely(text, config, listings, verbatim, args.lines)
+        if problems:
+            sys.exit('\n'.join(f'{kind} {detail}'.strip() for kind, detail in problems))
+        sys.stdout.write(after)
+        return
     failures = check_library(bib_dir) if bib_dir else 0
     if bib_dir and args.forbid_path:
         for path in sorted(bib_dir.rglob('*.bib')):
@@ -124,17 +273,13 @@ def main():
         if r'\begin{thebibliography}' in before:
             print('HANDWRITTEN BIBLIOGRAPHY', name)
             failures += 1
-        with tempfile.TemporaryDirectory(prefix='latexindent-') as scratch:
-            command = ['latexindent', '-m', '-c=' + scratch]
-            if config:
-                command.append('-l=' + str(config))
-            result = subprocess.run(
-                command + [str(source)], env={**os.environ, 'HOME': scratch},
-                text=True, capture_output=True, check=True)
-        after = result.stdout
-        if not after.startswith(before.splitlines()[0]):
-            raise RuntimeError(f'Unexpected formatter output for {source}: {after[:200]}')
-        if after != before:
+        after, problems = format_safely(before, config, listings, verbatim)
+        for kind, detail in problems:
+            print(f'{kind} {name} {detail}'.rstrip())
+            failures += 1
+        if problems:
+            after = before
+        elif after != before:
             if args.write:
                 source.write_text(after)
                 print('formatted', name)
