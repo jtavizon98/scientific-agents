@@ -30,7 +30,7 @@ across clients. The wait backend, `monitor_wait.py wait`, takes an owner
   and `CLAUDE_PID`. Run one command with `run_in_background`; Claude re-invokes
   the session when it exits, with no model polling:
   `python scripts/monitor_wait.py wait --harness claude --contract <path> --session-id "$CLAUDE_CODE_SESSION_ID" --owner-pid "$CLAUDE_PID" --timeout-seconds <N>`.
-  Background tasks stop at 7,200,000 ms, so keep `<N>` below 7200. A
+  Keep `<N>` at or below 21600 ([wait length](#wait-length-in-claude-code)). A
   `wait_timeout` result with monitors still active is a re-arm trigger, not a
   terminal failure: rerun with a fresh `--event-id` (a completed event returns its
   stored result). The notifier treats `CLAUDE_PID` as the liveness signal, so a
@@ -40,6 +40,16 @@ across clients. The wait backend, `monitor_wait.py wait`, takes an owner
   recovery of existing evidence.
 
 Do not claim a durable callback exists for an unverified client.
+
+## Wait length in Claude Code
+
+Observed in Claude Code 2.1.348: background tasks ran past 7200 s. In December
+2026 a production ran 175 background waits there; 47 of them lasted more than
+7200 s, the longest 20,407 s. A live wait ran about 9,400 s on 16 December and
+re-invoked the session when it exited. This describes that version, not a
+guarantee: a harness can change its limit. Pass `--timeout-seconds` up to 21600
+(six hours), and use a lower value where a harness is known to end background
+commands sooner. Keep the rule to re-arm on `wait_timeout`.
 
 ## Slurm resource sizing and pending-job adjustments
 
@@ -387,6 +397,120 @@ validation, produced a valid probe snapshot for the same task, and been started
 successfully. Preserve legacy evidence. Record the replacement unit, spec, last
 legacy observation, and migration timestamp in `STATE.md`. Monitor migration
 does not authorize any external job action.
+
+## Waiting on many jobs
+
+One wait can cover many jobs (a production of dozens of PanDA tasks) when the
+wait is a small program with a persistent state store. Whichever way it is
+built, it keeps these rules:
+
+- **Events stay pending until acknowledged by ID.** The wait records a change
+  as an event and returns it. The owner acknowledges the event after handling
+  it. A wait started with events pending reports them at once, so a restart,
+  a crash or a lost handback never drops one. A forgotten acknowledgement makes
+  every later wait return immediately, which is the point: it is visible.
+- **The baseline persists across waits.** The last good status of each job is
+  stored, not held in memory, so the next wait compares against it. A poll that
+  cannot read one job leaves that job's last good status in place.
+- **One lock allows one wait per state store.** A second wait on the same store
+  fails at once instead of competing for events.
+- **Unreadable status is its own exit code.** When no job's status can be read
+  (expired credentials, scheduler down), the wait exits with a code distinct from
+  "events pending" and "time limit". The count of unreadable polls in a row is
+  stored, so it survives re-arming. Otherwise an outage looks like a quiet
+  production.
+- **Saved snapshots replay into a store of their own.** To test or recover with
+  saved status maps, replay them into a separate store, never the one a live wait
+  feeds: an older snapshot would move the live baseline back and raise a stop
+  that was already handled.
+
+The baseline change and its events commit in one transaction, so an
+acknowledgement from another process while a wait polls loses nothing. Keep the
+store on a local disk if it is SQLite; locks on a network home may not work
+between hosts.
+
+The ATLAS instance is `panda_wait.py` with its `panda_replay.py` store, described
+in [task status events](https://gitlab.cern.ch/jtavizon/atlas-agents/-/blob/main/skills/atlas-grid/references/panda-tasks.md)
+(section "Task status events"). It maps the rules above to exit 0 (events
+pending), 4 (time limit), 3 (no status readable for several polls in a row) and 1
+(bad settings or another wait holds the lock). It is a separate wait from
+`monitor_wait.py` and does not replace the durable completion contract above.
+
+## Agent-free periodic rebuilds
+
+A report, status page or inventory that should be refreshed on a schedule while
+a long job runs needs no agent and no wait. Run a small script from a systemd
+user timer (or cron). The script stays read-only toward the jobs and exits
+non-zero when it did not produce the artifact.
+
+The script:
+
+- Takes a lock so two runs never overlap: `exec 9>"$LOCK"; flock -n 9 || { echo "another run is active; skipped"; exit 0; }`.
+- Writes its output to a new file and checks it before replacing the old artifact.
+- Exits non-zero, with one log line saying why, when an input is missing or the
+  check fails (an expired credential, an unreachable service). Never exit 0 with
+  a stale artifact.
+
+A user service and timer (names are examples):
+
+```ini
+# ~/.config/systemd/user/NAME.service
+[Unit]
+Description=Rebuild ARTIFACT
+ConditionHost=HOST
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /path/to/project/refresh.sh
+StandardOutput=append:/path/to/logs/refresh.log
+StandardError=append:/path/to/logs/refresh.log
+TimeoutStartSec=1h
+
+# ~/.config/systemd/user/NAME.timer
+[Unit]
+ConditionHost=HOST
+[Timer]
+OnCalendar=*-*-* 07,19:00:00 Europe/Berlin
+Persistent=true
+[Install]
+WantedBy=timers.target
+```
+
+- **Missed runs.** `Persistent=true` runs a missed activation at the next start
+  of the timer, for example after a reboot.
+- **Runs while logged out.** A user timer fires with no login session only when
+  lingering is on: check `loginctl show-user $USER -p Linger`. Turning it on may
+  need an administrator, so record whether it was on.
+- **Shared home directories.** When several machines mount the same home, each
+  sees the same units and each would run them. Set `ConditionHost=` to the one
+  machine that has the data and credentials the script needs. The lock does not
+  help across hosts unless its file is on storage that all of them lock
+  correctly.
+- **Visible failure.** A non-zero exit marks the unit failed. Read it with
+  `systemctl --user status NAME.service`, `systemctl --user list-timers` and the log
+  file. A timer that never ran shows no failure, so also check the log time.
+- **Stop.** `systemctl --user disable --now NAME.timer`. Record the stop
+  command in the session's `STATE.md` and stop the timer when the job it
+  follows is finished.
+- **Scope.** The units only schedule the script. Authorization for a rebuild
+  covers the rebuild, not submission, retry or cancellation of jobs.
+
+## Replacing a script that is running
+
+Bash reads a script incrementally while it runs it. Editing the file in place
+under a running process (a wait wrapper, a timer's script) can make that process
+read the middle of a different file, and an in-place edit broke a running wait
+wrapper on 15 December 2026. Write the new version to a new file in the same
+directory and rename it over the old one:
+
+```bash
+cp -p script.sh script.sh.new   # or write script.sh.new directly
+# edit script.sh.new, then check it: bash -n script.sh.new
+mv -f script.sh.new script.sh
+```
+
+The running process keeps the old file's contents, since rename replaces the
+directory entry and leaves the open file alone. The next start uses the new one.
+Do the same for a script a timer starts.
 
 ## Terminal handling
 

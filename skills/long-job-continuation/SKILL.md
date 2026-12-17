@@ -21,9 +21,11 @@ specifications from `scripts/job_monitor.py`. Pass `--harness {opencode,claude,c
   separately. Begin unattended work only when the tool appears in the list.
 - **Claude Code.** Run one `run_in_background` command with `--harness claude
   --session-id "$CLAUDE_CODE_SESSION_ID" --owner-pid "$CLAUDE_PID"` and
-  `--timeout-seconds` below 7200. Exit wakes the session. On `wait_timeout`
-  with active monitors, rearm with a fresh `--event-id`. See the exact command
-  in [long-running jobs](references/long-running-jobs.md) and the
+  `--timeout-seconds` up to 21600 (observed for one version, see
+  [wait length](references/long-running-jobs.md#wait-length-in-claude-code)).
+  Exit wakes the session. On `wait_timeout` with active monitors, rearm with a
+  fresh `--event-id`. See the exact command in
+  [long-running jobs](references/long-running-jobs.md) and the
   [Claude Code guide](https://github.com/jtavizon98/scientific-agents/blob/main/docs/clients/claude-code.md).
 - **Codex.** The callback is unverified. Keep the monitors and use an
   already-assigned capable OpenCode or Claude owner, or report the precise
