@@ -24,12 +24,14 @@ reference for your situation.
    in a closed session is offered for deletion.
 4. At handoff, name the exact artifact and checks. Record creation, delivery,
    notification and human acceptance separately. List replaced sessions
-   under `Supersedes` in the new `BRIEF.md`. A push request accepts workflow
-   work only. See [acceptance](references/consequential-actions.md#acceptance).
-5. Proceed with reversible work and defensible scientific defaults. Record
-   each default in `STATE.md`, and leave dependent results awaiting review.
+   under `Supersedes` in the new `BRIEF.md`. For [acceptance](references/consequential-actions.md#acceptance),
+   distinguish a user's request after review from a routine push.
+5. Make reversible choices within the agreed design. Record defaults in
+   `STATE.md` and leave dependent results awaiting review.
    See [decide, record, report](references/consequential-actions.md).
-6. After an interruption, check the records against Git status, processes and
+6. For commits and pushes, apply [Git handoff](references/consequential-actions.md#git-handoff)
+   and the project's standing rules. Report the verified result.
+7. After an interruption, check the records against Git status, processes and
    jobs. Resume a native session from only one client at a time.
 
 ## Which reference

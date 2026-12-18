@@ -56,7 +56,8 @@ Present each rule, evidence, owner and exact edit. Get human approval before
 changing behavior. Typos and stale facts need no approval. For skills and
 workflows, follow [workflow changes](../session-coordination/references/workflow-changes.md):
 trace the owner and its consumers, then remove superseded rules. Edit the
-owning checkout. Commit or push only on request.
+owning checkout. Follow [Git handoff](../session-coordination/references/consequential-actions.md#git-handoff)
+for commits and pushes.
 
 ## 5. Report
 

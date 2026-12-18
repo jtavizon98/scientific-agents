@@ -13,10 +13,10 @@ Before asking which approach to take, classify the question.
 
 - **Observable.** Render two layouts, count passing events or time one file
   through each step. Decide from the cheap run.
-- **Preference or scientific direction.** Proceed with the best defensible
-  default from sources and prior decisions. Record it per
+- **Preference within the agreed design.** Take a defensible default
+  from sources and prior decisions. Record it per
   [decide, record, report](../session-coordination/references/consequential-actions.md#decide-record-report).
-  If no default is defensible or the choice changes the goal, ask the user
+  If no default is defensible or the goal or scientific design is open, ask the user
   with the available evidence per [grilling](../grilling/SKILL.md).
 - **Read-only.** Answer a cited question from sources without prototyping.
 

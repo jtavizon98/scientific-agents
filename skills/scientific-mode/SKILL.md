@@ -21,11 +21,11 @@ Project settings take precedence. Neither file may weaken checks or approval gat
 2. Start the todo list with the chosen playbook's steps verbatim. Keep
    skipped steps as `skip: <reason>`. If none fits, write and follow a
    short playbook in the session's `STATE.md`.
-3. Before changing workflows, policy, analysis design, multiple repositories
-   or a substantial report, get a confirmed [grilling](../grilling/SKILL.md)
-   decision record. Routine local work needs none.
-4. Proceed on reversible work and defensible scientific defaults. Record
-   defaults, keep dependent results pending review and respect
+3. Use [grilling](../grilling/SKILL.md) on request or for unresolved user
+   choices about purpose, scientific design or scope. Record choices settled
+   by dispatch and proceed with scoped work.
+4. Make reversible choices within the agreed design. Record defaults,
+   keep dependent results pending review and respect
    [approval gates](../session-coordination/references/consequential-actions.md).
 5. Include the goal and this file's path in each delegate brief. Have the
    delegate read it. Resolve sibling links from this file.

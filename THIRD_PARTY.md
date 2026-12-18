@@ -2,8 +2,8 @@
 
 These skills adapt MIT-licensed upstream skills. Each keeps its upstream terms
 in its `LICENSE.txt` and names its source commit in its frontmatter
-(`metadata.source`). A weekly check fails when an upstream changes, until the
-reviewed pin is bumped; nothing is merged automatically.
+(`metadata.source` and, where needed, `metadata.also-source`). The weekly
+check flags upstream changes until someone reviews and updates the pin.
 
 | Skill | Upstream | Commit |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ reviewed pin is bumped; nothing is merged automatically.
 | `principle-fix-root-causes` | Lauren Tan, https://github.com/cursor/plugins, `pstack/skills/principle-fix-root-causes` | `dc596cc` |
 | `principle-build-the-lever` | Lauren Tan, https://github.com/cursor/plugins, `pstack/skills/principle-build-the-lever` | `dc596cc` |
 | `ketchup` | Lauren Tan, https://github.com/cursor/plugins, `pstack/skills/ketchup` | `1ba91fc` |
+| `ketchup` | Theo Browne, https://github.com/t3dotgg/tstack, `skills/catch-up` | `b4260d8` |
 | `teach` | Lauren Tan, https://github.com/cursor/plugins, `pstack/skills/teach` (with `how`) | `bf0c7cd` |
 | `codebase-design` | Matt Pocock, https://github.com/mattpocock/skills, `skills/engineering/codebase-design` | `abeeaf9` |
 | `architecture-review` | Matt Pocock, https://github.com/mattpocock/skills, `skills/engineering/improve-codebase-architecture` | `3744ea9` |

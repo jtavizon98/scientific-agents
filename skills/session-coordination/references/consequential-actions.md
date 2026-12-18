@@ -7,16 +7,35 @@ checks do not create authorization.
 | --- | --- | --- |
 | Inspect | Status, logs, diffs, queue listing | Proceed read-only and scoped |
 | Local reversible | Proposal edit, new branch, local test | Proceed within assigned boundary |
-| Own branch and review inbox | Push the task's own branch; copy a ready artifact into the user's review inbox | Proceed and report |
-| Shared/recoverable | Push to main or another shared branch, manual remote pull, external report delivery | Verify target and explicit intent |
-| Operational | Submit/cancel job, renew credential, mount/service change | Require explicit task authorization |
+| Review inbox | Copy a ready artifact into the user's review inbox | Proceed and report |
+| Git handoff | Commit and push the assigned changes | Apply the Git rules below |
+| Shared/recoverable | Merge into another owner's repository, manual remote pull, external report delivery | Verify target and explicit intent |
+| Operational | Submit or cancel jobs (including grid and Slurm), renew credential, mount/service change | Require explicit task authorization |
 | Destructive/irreversible | Delete, overwrite, force-push, revoke | Verify recovery and obtain specific authorization |
+
+## Git handoff
+
+Without a standing rule, commit and push the task's own branch, then
+report; push to `main` or another shared branch only on the user's
+instruction. A project's recorded standing rule can cover pushing straight
+to `main` without another question. Under such a rule, propose a branch
+when the change needs review before landing, would break other sessions'
+work, or is large enough to want a merge request. Respect narrower task
+limits, branch ownership and repository approvals. Never infer publication
+rights from plan confirmation, write access or passing checks.
+
+Use [Git coordination](git-coordination.md#commit-and-hand-off) to verify
+the destination and outgoing changes. Public pushes require both a clean leak
+scan and public classification. If authority or evidence is missing, hold
+the affected action and record what is missing. Merging into someone else's
+repository requires specific intent. Force-push, including with lease, and
+deletion remain destructive actions.
 
 ## Decide, record, report
 
-Do not stop reversible work to ask "should I?". Do it, then say what you did
-and why. When a scientific choice blocks progress, such as a definition, a
-selection or which comparison answers the question:
+Decide reversible details within the agreed goal and design. For open
+[user decisions](../../grilling/SKILL.md), settle the question before
+dependent work. For a choice the agent can make, follow these steps.
 
 1. If a cheap run can settle it, run it and decide from the result
    ([prototype, don't ask](../../principle-prototype-dont-ask/SKILL.md)).
@@ -36,14 +55,13 @@ the value of a user's decision without the user's record of the change. When
 you carry a setting into a new round, check it against the record that decided
 it, not against the previous round's label.
 
-Ask before acting only when no default is defensible (the sources disagree on
-what the question is, or the choice changes what the work is for) or when the
-action sits at a gated level in the table above. A confirmed decision record,
-agreed conventions of the user's group and accepted results are not defaults
-to override.
+Keep confirmed decisions, agreed conventions and accepted results fixed.
+If evidence calls one into question, reopen just that choice. Check action
+authority separately.
 
 ## Acceptance
 
+A push under standing authority does not establish human acceptance.
 For workflow, tooling and skill work, a request from the user to push,
 publish, merge or migrate the delivered work, made after seeing it, also
 accepts it: record the user's words and the date under human review in
@@ -53,7 +71,7 @@ successor; publishing it does not approve its conclusions.
 
 ## Preflight
 
-Before the shared, operational and destructive levels, state:
+Record the following before a public push, a push without standing authority, or a shared, operational or destructive action.
 
 - observed host and identity;
 - exact target and current state;

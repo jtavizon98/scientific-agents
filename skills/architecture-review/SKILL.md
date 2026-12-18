@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Review a codebase for deepening opportunities: scope by hot spots or a named direction, map the failure record to modules, walk the code with a fresh-context agent, rank verified candidates, then grill the chosen ones. Invoke when the user asks for an architecture review.
+description: Review a codebase for deepening opportunities: scope by hot spots or a named direction, map the failure record to modules, walk the code with a fresh-context agent, rank verified candidates, then record the choices. Invoke when the user asks for an architecture review.
 disable-model-invocation: true
 license: MIT; complete terms in LICENSE.txt
 metadata:
@@ -84,17 +84,15 @@ candidates by failure evidence and leverage. Give each candidate:
   (partial evidence) or Speculative (a hunch).
 
 List apparently shallow modules that pass the deletion test and modules already
-deep in two short lists. Give the top recommendation and its reason, then ask
-which candidates to take forward.
+deep in two short lists. Explain your top recommendation. Ask which candidates
+to take forward only if the user still needs to choose.
 
-## 6. Grill the chosen candidates
+## 6. Record the chosen design
 
-Use [grilling](../grilling/SKILL.md) for the chosen candidates' constraints,
-dependencies, module shape, what sits behind the seam, which tests survive and
-which numbers must stay bit-identical. Use the project's decision record for
-outcomes, including candidates rejected for load-bearing reasons. Compare
-alternative interfaces with
-[design it twice](../codebase-design/references/design-it-twice.md).
+Record the constraints, dependencies, module boundaries, tests and numerical
+invariants. Explain any rejections and compare
+[alternative interfaces](../codebase-design/references/design-it-twice.md).
+Use [grilling](../grilling/SKILL.md) on request or for unresolved user choices.
 
 Confirmation settles the design. Follow the project's own process to authorize
 implementation and replace tests as described in

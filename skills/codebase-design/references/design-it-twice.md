@@ -36,5 +36,5 @@ of [codebase-design](../SKILL.md) and the dependency categories in
    locality and seam placement, and on one test: which design would have made
    the recorded failures impossible to write. Then give your own recommendation,
    or a hybrid if parts combine well. The user wants a strong read, not a menu.
-   Confirm the choice with [grilling](../../grilling/SKILL.md) before
-   implementing.
+   Record the choice. Use [grilling](../../grilling/SKILL.md) on request
+   or when the user still needs to decide.

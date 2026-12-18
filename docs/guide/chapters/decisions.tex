@@ -59,14 +59,13 @@ side:
 \section{Use the planning pass for material choices}
 
 \begin{headline}
-  Before a material change, settle the owner's decisions in dependency order
-  and confirm them as one record.
+  Ask only about choices the user still owns. Apply settled decisions and
+  proceed with scoped work.
 \end{headline}
 
-The grilling pass applies before workflow or policy changes, architecture or
-cross-repository work, physics or analysis design, and substantial report
-revisions (Figure~\ref{fig:grilling}) \cite[Establish the decision tree; Work
-the frontier]{skill:grilling}.
+Use grilling on request, for an open choice of purpose or scientific design, or
+when no defensible default exists (Figure~\ref{fig:grilling}) \cite[Establish
+the decision tree; Work the frontier]{skill:grilling}.
 
 \begin{figure}[H]
   \centering
@@ -75,9 +74,8 @@ the frontier]{skill:grilling}.
     \node[work,text width=30mm,right=of facts] (split) {Separate owner choices from
       facts};
     \node[work,text width=30mm,right=of split] (order) {Order choices by dependency};
-    \node[open,text width=30mm,below=8mm of order] (ask) {Ask the choices whose
-      prerequisites are known};
-    \node[open,text width=30mm,left=of ask] (confirm) {Confirm the decision record};
+    \node[open,text width=30mm,below=8mm of order] (ask) {Ask only about open choices};
+    \node[open,text width=30mm,left=of ask] (confirm) {Record the answers};
     \node[work,text width=30mm,left=of confirm] (impl) {Implement};
     \draw[flow] (facts)--(split);
     \draw[flow] (split)--(order);
@@ -90,10 +88,9 @@ the frontier]{skill:grilling}.
            conventions without another round.} \label{fig:grilling}
 \end{figure}
 
-For example, a request to make an analysis script easier to understand first
-needs to know whether it must preserve the scientific definition or implement a
-new one: that decides the validation oracle. Then come the owning layer, the
-bounded input slice and the acceptance evidence \cite[Establish the scientific
+For example, when asked to clarify a script, preserve its scientific definition
+and test for the same results. Ask if the task requires a new definition and
+the user still needs to choose one \cite[Establish the scientific
 contract]{skill:coding}.
 
 The decision record keeps:
@@ -102,9 +99,9 @@ The decision record keeps:
   \item affected owners and the implementation order;
   \item checks, the recovery path and remaining blockers.
 \end{itemize}
-Confirm it before implementation where the gate applies. If the owner already
-specified every material choice, record them directly; do not manufacture a new
-round \cite[Confirm the decision record; Work the frontier]{skill:grilling}.
+Quote and date the user's settled choices as \emph{confirmed by dispatch}.
+Record the agent's defaults separately. Ask only about unresolved choices
+\cite[Confirm the decision record; Work the frontier]{skill:grilling}.
 
 \section{Carry authorization with the action}
 
@@ -125,11 +122,12 @@ procedure has the full rules.
     Scoped inspection & Relevant target and safe read boundary. \\
     \rowcolor{ctpSurface0!30}
     Local reversible work & Assigned writing boundary and task scope. \\
-    Own branch and review inbox & Nothing beyond the task: push the task's own branch or
-    deliver a ready artifact to the reader's review inbox, then report it. \\
+    Review inbox & Copy a ready artifact to the user's review inbox and report it. \\
+    Git handoff & Check standing or specific authority for the target. For a
+    public push, classify the content and scan for leaks. \\
     \rowcolor{ctpSurface0!30}
-    Shared change & Exact intent, target, state, recovery, and verification. Includes
-    push to a main or shared branch, remote checkout update, and external PDF delivery. \\
+    Shared change & Check intent, target and recovery before a remote update,
+    external delivery or merge into another owner's repository. \\
     Operational action & Explicit task authorization for the job, service, mount,
     or other operation; credential initialization remains user-owned where required. \\
     \rowcolor{ctpSurface0!30}
@@ -156,7 +154,8 @@ procedure has the full rules.
 
 \begin{headline}
   Between the gates, an agent does reversible work without asking and says what
-  it did and why. A blocking scientific choice follows Figure~\ref{fig:drr}.
+  it did and why. For choices within the agreed design, follow
+  Figure~\ref{fig:drr}.
 \end{headline}
 
 \begin{figure}[H]
@@ -167,8 +166,8 @@ procedure has the full rules.
     \node[check,text width=34mm,right=12mm of q] (cheap) {Can a cheap run settle it?};
     \node[work,text width=34mm,right=12mm of cheap] (run) {Run it and decide from the
       result};
-    \node[check,text width=34mm,below=10mm of cheap] (def) {Is a default defensible, and
-      the purpose unchanged?};
+    \node[check,text width=34mm,below=10mm of cheap] (def) {Is a default defensible within
+      the agreed design?};
     \node[work,text width=34mm,right=12mm of def] (rec) {Take the default best supported by the
       sources and what is already agreed, record it, keep working};
     \node[open,text width=34mm,below=10mm of def] (ask) {Ask the user before acting};

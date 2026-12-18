@@ -121,8 +121,8 @@ repeat spread as no change \cite[The brief; Record]{skill:council}.
 \section{Make source durable at the right checkpoint}
 
 \begin{headline}
-  Git is the normal source-handoff mechanism across machines. Unique edits are
-  committed and pushed before they are left unattended.
+  Git is the normal source-handoff mechanism across machines. Keep unique edits
+  on durable storage until an authorized push succeeds.
 \end{headline}
 
 \paragraph{Updating.} Inspect status, branch, worktrees and remotes before an update; pulls are
@@ -133,12 +133,12 @@ resolved without resetting or overwriting another writer's information
 \paragraph{Publishing,} when publication is authorized and classification permits the destination
 \cite[Commit and hand off; Material you must not publish]{skill:git}:
 \begin{enumerate}
-  \item stage only owned paths;
-  \item inspect the staged diff;
-  \item record checks and limits;
-  \item commit coherently;
-  \item push to the approved writable remote;
-  \item verify the remote commit.
+  \item verify the push destination, owner, visibility and branch;
+  \item classify content and stage only owned changes;
+  \item inspect the whole index and commit coherently;
+  \item check all outgoing commits and scan for leaks before any public push;
+  \item push the approved ref and verify the remote commit;
+  \item record checks and limits.
 \end{enumerate}
 Framework projects have their own fork and contribution rules; consult the
 repository instructions before choosing the target.
@@ -147,10 +147,9 @@ Scratch is useful for explicitly owned framework checkouts and task worktrees,
 but it is not durable merely because it is fast or has space.
 
 \begin{rulebox}[Scratch storage]
-  Commit and push unique software edits there before leaving them unattended or
-  handing them off. If publication is not authorized or fails, record the exact
-  dirty paths and recovery gap in state, and keep the work from existing only
-  on scratch \cite[Commit and hand off]{skill:git}.
+  If publication is not authorized or fails, record the exact dirty paths and
+  recovery gap in state, and keep the work from existing only on scratch
+  \cite[Commit and hand off]{skill:git}.
 \end{rulebox}
 
 \begin{table}[H]

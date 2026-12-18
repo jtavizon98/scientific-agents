@@ -59,10 +59,10 @@ interactive step.
 - Authorized action and exact target: `<none or exact scope>`
 - Authorized by/source/time: `<identity, instruction, ISO-8601 timestamp>`
 
-Leave authorization as `none` until the user authorizes the named action.
-Implementation authority covers pushing the task's own branch; it is not
-authority to publish to main or a shared branch, or to submit jobs. A plan-to-build transition that expands scope must be recorded in
-`STATE.md` before the newly permitted work begins.
+Cite the standing rule and dispatch or the user's specific instruction.
+Otherwise record `none`. Check [Git handoff](../consequential-actions.md#git-handoff)
+before committing or pushing. Job submission needs explicit authority.
+Record any plan-to-build scope change in `STATE.md` before starting it.
 
 ## Verification and stopping conditions
 
