@@ -27,7 +27,10 @@ command at a time:
 ssh -o BatchMode=yes YOUR_SSH_ALIAS 'herdr --session YOUR_SESSION agent list'
 ```
 
-Commands for the [Herdr fallback](../../skills/unblocker/references/manual.md). Use one supervisor per executor. For native Stop hooks see [native supervision](../../skills/unblocker/references/native.md).
+For usage limits, start with [quota recovery](../../skills/unblocker/references/quota.md).
+Use one supervisor per executor. For routine stops see
+[native supervision](../../skills/unblocker/references/native.md).
+The [Herdr fallback](../../skills/unblocker/references/manual.md) uses these commands.
 
 ```bash
 herdr --session YOUR_SESSION agent read TARGET --source visible

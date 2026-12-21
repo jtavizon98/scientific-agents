@@ -47,5 +47,6 @@ unknown evidence or a held assignment never requests a continuation.
 Run `python3 "$u" "$db" dismiss` to retire the assignment, then remove its
 hook entries from your settings.
 Use a fresh registration after a restart, change of identity or interruption.
-A missing hook event, outage or quota failure needs the
+For usage limits choose [quota recovery](quota.md) instead of this hook.
+A missing hook event or outage needs the
 [manual fallback](manual.md). Never run both supervisors together.

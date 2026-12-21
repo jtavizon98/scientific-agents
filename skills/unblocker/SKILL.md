@@ -1,6 +1,6 @@
 ---
 name: unblocker
-description: Supervise named executors while the user is away. Use native stop hooks for routine continuation and question routing, or the Herdr supervisor for unattended waits, usage limits and recovery.
+description: Supervise named executors while the user is away. Use token-free waiting for usage limits, native stop hooks for routine continuation and questions, or the Herdr supervisor for other waits.
 ---
 
 # Unblocker
@@ -17,11 +17,15 @@ it through a classifier.
 
 Choose one supervisor per executor.
 
+- For usage limits, use [quota recovery](references/quota.md) first.
+  Claude Code can wait natively. Run [quota.py](scripts/quota.py) for
+  Codex. Both can run out at once without a second model. Only arm
+  assigned unfinished work whose brief permits automatic continuation.
 - For Codex and Claude Code with a verified Stop hook, follow the
   [native setup](references/native.md). The [script](scripts/unblocker.py)
   can request one continuation when the executor explicitly reports ready,
   record stops and route questions. Start in observation mode.
-- For OpenCode, unavailable hooks, usage resets, waits across turns or
+- For OpenCode, unsupported clients, other waits across turns or
   two-way relays, use the [Herdr procedure](references/manual.md).
   An agent assigned the unblocker role follows that procedure, including
   the wake test. A hook alone cannot wake a terminated client.
